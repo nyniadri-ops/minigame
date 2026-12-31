@@ -1,4 +1,4 @@
-import*as E from './engine.js?v=20261231215830';import{mergeGeometries}from'./BufferGeometryUtils.js';const{T}=E;
+import*as E from './engine.js?v=20261231220007';import{mergeGeometries}from'./BufferGeometryUtils.js';const{T}=E;
 /* 총은 옆모습을 따라 깎고 모서리를 둥글린다. 앞쪽이 -z */
 const BK=['#39404f',.36,.88],GM=['#4d5a78',.24,1],DK=['#0f1116',.6,.3],ST=['#d9a94a',.2,1],TN=['#c8963c',.24,1],OR=['#8e1f1c',.35,0],GL=['#2b0503',.05,.2],WD=['#4a2413',.3,.02],GR=['#42200f',.3,.02];
 let L;const put=(g,m,em=0)=>{g=g.index?g.toNonIndexed():g;for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal')g.deleteAttribute(k);const n=g.attributes.position.count,c=new T.Color(m[0]).convertLinearToSRGB(),C=new Float32Array(n*4),R=new Float32Array(n*2);for(let i=0;i<n;i++){C[i*4]=c.r;C[i*4+1]=c.g;C[i*4+2]=c.b;C[i*4+3]=em;R[i*2]=m[1];R[i*2+1]=m[2]}g.setAttribute('aC',new T.BufferAttribute(C,4));g.setAttribute('aR',new T.BufferAttribute(R,2));L.push(g);return g};
