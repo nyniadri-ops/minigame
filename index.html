@@ -19,7 +19,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 #home h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #home.flat h1{position:static;width:auto;height:auto;clip-path:none;padding:14vh 24px;font-size:clamp(56px,14vw,140px);line-height:1;font-weight:900;color:#fff}
 #games{position:absolute;inset:auto 0 0;padding:0 16px max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center}
-.gs{width:min(100%,1180px);display:grid;gap:12px}@media(min-width:900px){.gs{grid-template-columns:repeat(2,1fr);width:min(100%,1300px)}}@media(max-width:699px){.gs .g{padding:10px 10px 10px 16px}}.gs .g{flex-direction:row;align-items:center;padding:14px 14px 14px 20px}.gs .g b{font-size:21px}.gs .g em{padding:13px 18px}@media(max-width:699px){.gs{gap:8px}.gs .g{padding:5px 7px 5px 13px}.gs .g b{font-size:18px}.gs .g small{font-size:13px}.gs .g em{padding:10px 15px}}
+.gs{width:min(100%,1180px);display:grid;gap:12px}@media(min-width:900px){.gs{grid-template-columns:repeat(3,1fr);width:min(100%,1300px)}}@media(max-width:699px){.gs .g{padding:10px 10px 10px 16px}}.gs .g{flex-direction:row;align-items:center;padding:14px 14px 14px 20px}.gs .g b{font-size:21px}.gs .g em{padding:13px 18px}@media(max-width:699px){.gs{gap:8px}.gs .g{padding:5px 7px 5px 13px}.gs .g b{font-size:18px}.gs .g small{font-size:13px}.gs .g em{padding:10px 15px}}
 .g{display:flex;flex-direction:column;justify-content:space-between;gap:10px;text-align:left;background:#fff;color:var(--ink);padding:14px;border-radius:10px;box-shadow:0 7px 0 #b9c6dd,0 22px 34px rgb(10 20 60/.28);transition:transform .12s,box-shadow .12s}
 .g:hover{transform:translateY(-2px);box-shadow:0 9px 0 #b9c6dd,0 26px 38px rgb(10 20 60/.3)}.g:active{transform:translateY(6px);box-shadow:0 1px 0 #b9c6dd,0 8px 14px rgb(10 20 60/.3)}
 .g b{display:block;font-size:clamp(17px,4.4vw,22px);font-weight:900;letter-spacing:-.04em;line-height:1.25}.g small{font-size:14px;color:#4c566e;line-height:1.35;display:block}
@@ -36,7 +36,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 @media(max-width:560px){#full,#man{padding:0 11px}#back{padding-right:4px}}
 </style>
 <main id="home"><h1>서강의 미니게임</h1><canvas id="world" aria-hidden="true"></canvas>
-<div id="games"><div class="gs"><button class="g" data-g="fps"><span><b>결투 골목</b><small>골목에서 친구랑 하는 총싸움</small></span><em>플레이</em></button><button class="g" data-g="hide"><span><b>나만 안 보이는 나</b><small>내 화면에만 내가 없는 정신없는 주방</small></span><em>플레이</em></button><button class="g" data-g="luck"><span><b>운빨 결투</b><small>스킬 뽑아서 친구랑 1대1, 2대2</small></span><em>플레이</em></button><button class="g" data-g="shop"><span><b>장사대결</b><small>15분 동안 뭐든 적어서 키우는 내 가게</small></span><em>플레이</em></button></div></div></main>
+<div id="games"><div class="gs"><button class="g" data-g="hide"><span><b>나만 안 보이는 나</b><small>내 화면에만 내가 없는 정신없는 주방</small></span><em>플레이</em></button><button class="g" data-g="luck"><span><b>운빨 결투</b><small>스킬 뽑아서 친구랑 1대1, 2대2</small></span><em>플레이</em></button><button class="g" data-g="shop"><span><b>장사대결</b><small>15분 동안 뭐든 적어서 키우는 내 가게</small></span><em>플레이</em></button></div></div></main>
 <div id="play" hidden><div id="bar"><button id="back">서강의 미니게임</button><span><button id="man">설명서</button><button id="lock" hidden></button><button id="full">전체화면</button></span></div><section id="luck"></section><section id="shop"></section><section id="hide"></section></div>
 <div id="veil"></div>
 
@@ -2070,9 +2070,9 @@ addEventListener('resize',kick);document.addEventListener('visibilitychange',kic
 const GM={luck:()=>window.LuckFight,shop:()=>window.ShopDuel,hide:()=>window.InvDuel};let off=null;
 function open(id){off?.();$('luck').style.display=$('shop').style.display=$('hide').style.display='';$('home').hidden=true;$('play').hidden=false;$(id).style.display='block';off=GM[id]()?.($(id))||null}
 function close(){off?.();off=null;$('play').hidden=true;$('home').hidden=false;zoom=zoomTo=0;kick()}
-if(/^#d\d{5}$/.test(location.hash))location.replace('fps/'+location.hash);if(/^#[rsmh]\d{5}$/.test(location.hash))history.replaceState(null,'',{s:'#shop',m:'#home',h:'#hide',r:'#luck'}[location.hash[1]]);
+if(/^#[rsmh]\d{5}$/.test(location.hash))history.replaceState(null,'',{s:'#shop',m:'#home',h:'#hide',r:'#luck'}[location.hash[1]]);
 const route=()=>{const id=location.hash.slice(1);GM[id]?open(id):close()};
-$('games').onclick=e=>{const b=e.target.closest('.g');if(!b)return;const id=b.dataset.g;if(id==='fps'){location.href='fps/';return}const g=LT.find(g=>g.ch==='임');aim=g&&[g.x,g.y+5,g.z];const v=$('veil'),m=still.matches||!P?0:1;zoomTo=1;kick();setTimeout(()=>v.classList.add('on'),480*m);setTimeout(()=>{location.hash=id;setTimeout(()=>v.classList.remove('on'),100)},860*m)};
+$('games').onclick=e=>{const b=e.target.closest('.g');if(!b)return;const id=b.dataset.g;const g=LT.find(g=>g.ch==='임');aim=g&&[g.x,g.y+5,g.z];const v=$('veil'),m=still.matches||!P?0:1;zoomTo=1;kick();setTimeout(()=>v.classList.add('on'),480*m);setTimeout(()=>{location.hash=id;setTimeout(()=>v.classList.remove('on'),100)},860*m)};
 $('back').onclick=()=>location.hash='home';
 /* 전체화면 */
 const de=document.documentElement,fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement,fsGo=de.requestFullscreen||de.webkitRequestFullscreen;let mvT=0;if(!fsGo)$('full').hidden=true;
@@ -2106,5 +2106,5 @@ let el=null;const close=()=>{el?.remove();el=null},open=()=>{close();const m=M[l
 document.getElementById('man').onclick=()=>{document.getElementById('man').blur();open()};addEventListener('hashchange',close);addEventListener('keydown',e=>{if(el){if(e.key==='Escape')close();e.stopPropagation()}},true)}
 </script><script>
 /* 새 버전이 올라오면, 게임 중이 아닐 때 저절로 바꾼다. 쓰던 방은 그대로 이어진다 */
-{const V='20261231221431';let nw='';const ck=async()=>{if(nw||!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),t=r.ok?(await r.text()).trim():'';if(/^\d{14}$/.test(t)&&t>V)nw=t}catch(e){}},go=()=>{if(!nw||document.hidden||window.SGbusy?.())return;const a=document.activeElement;if(a?.tagName==='INPUT'&&a.value)return;try{if(sessionStorage.getItem('sg-up')===nw)return;sessionStorage.setItem('sg-up',nw)}catch(e){return}location.replace(location.pathname+'?v='+nw+location.hash)};setInterval(ck,30000);setTimeout(ck,4000);setInterval(go,2000)}
+{const V='20261231224314';let nw='';const ck=async()=>{if(nw||!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),t=r.ok?(await r.text()).trim():'';if(/^\d{14}$/.test(t)&&t>V)nw=t}catch(e){}},go=()=>{if(!nw||document.hidden||window.SGbusy?.())return;const a=document.activeElement;if(a?.tagName==='INPUT'&&a.value)return;try{if(sessionStorage.getItem('sg-up')===nw)return;sessionStorage.setItem('sg-up',nw)}catch(e){return}location.replace(location.pathname+'?v='+nw+location.hash)};setInterval(ck,30000);setTimeout(ck,4000);setInterval(go,2000)}
 </script></body></html>
