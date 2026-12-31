@@ -1,0 +1,11 @@
+/* 오라 목록: 열쇠, 이름, 1/몇, 섞일 때 앞말, 섞일 때 뒷말 */
+export const AU=[['dust','먼지',2,'먼지 낀','먼지'],['firefly','반딧불',4,'반짝이는','반딧불'],['leaf','낙엽',8,'낙엽 지는','낙엽'],['bubble','물방울',16,'물에 잠긴','물방울'],['snow','눈꽃',32,'얼어붙은','눈꽃'],['ember','불꽃',64,'불붙은','불꽃'],['petal','벚꽃 폭풍',128,'꽃피는','꽃보라'],['bolt','벼락',256,'벼락 맞은','벼락'],['saturn','토성',512,'고리 두른','토성'],['crystal','수정 궁전',1024,'수정으로 된','궁전'],['phoenix','불사조',2048,'불타는','불사조'],['swords','검의 무덤',4096,'칼에 꽂힌','검무덤'],['dragon','청룡',8192,'용이 감은','용'],['eclipse','일식',16384,'해를 삼킨','일식'],['sky','무너진 하늘',32768,'깨진 하늘의','하늘'],['whale','별고래',65536,'별바다의','고래'],['clock','멈춘 시간',131072,'시간이 멈춘','시계'],['hands','천 개의 손',262144,'천 개의 손을 가진','손'],['tree','세계수',1048576,'뿌리내린','세계수']].map(([k,n,o,a,b],i)=>({k,n,o,a,b,i}));
+export const BY=Object.fromEntries(AU.map(a=>[a.k,a]));
+export const mixKey=(a,b)=>{a=BY[a.split('*')[0]];b=BY[b.split('*')[0]];return a.i>=b.i?a.k+'*'+b.k:b.k+'*'+a.k};
+export const odds=k=>k.split('*').reduce((s,x)=>s*BY[x].o,1);
+export const name=k=>{const[a,b]=k.split('*');if(!b)return BY[a].n;return a===b?'거대한 '+BY[a].b:BY[b].a+' '+BY[a].b};
+export const num=n=>n>=1e12?(n/1e12).toFixed(1).replace('.0','')+'조':n>=1e8?(n/1e8).toFixed(n<1e10?1:0).replace('.0','')+'억':n>=1e6?Math.round(n/1e4).toLocaleString()+'만':n.toLocaleString();
+export const tier=o=>o<100?0:o<1000?1:2;
+/* 뽑기: 귀한 것부터 차례로 확인한다. luck이 클수록 귀한 쪽이 잘 나온다 */
+export function draw(luck,min=0,rn=Math.random){for(let i=AU.length-1;i>0;i--){if(rn()<Math.min(1,luck/AU[i].o)&&i>=min)return AU[i].k;if(i===min)return AU[i].k}return AU[0].k}
+export const luck=(got,friends,roll)=>{const n=AU.filter(a=>got[a.k]).length;return(1+.25*Math.max(0,n-1))*(1+roll/300)*(1+.3*friends)*(roll%100===0?20:roll%10===0?3:1)};
