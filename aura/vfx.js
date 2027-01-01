@@ -1,5 +1,5 @@
 /* 오라: 겹겹이 쌓는 효과. 움직임은 거의 다 그래픽카드가 계산한다 */
-import*as E from './eng.js?v=20270101113703';import*as A from './act.js?v=20270101113703';import*as P from './prop.js?v=20270101113703';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+import*as E from './eng.js?v=20270101114100';import*as A from './act.js?v=20270101114100';import*as P from './prop.js?v=20270101114100';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const NO=E.NOI+'float rd(float n){return fract(sin(n*127.1)*43758.5453);}vec3 rd3(float n){return vec3(rd(n),rd(n+17.3),rd(n+41.7));}mat2 rt2(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}';
 const base=(o,u)=>({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{tm:U.t,pw:{value:1},cR:{value:new V},cU:{value:new V},...u},...o});
 export const cam={R:new V,U:new V,F:new V};export function camUp(c=R.cam){const m=c.matrixWorld.elements;cam.R.set(m[0],m[1],m[2]);cam.U.set(m[4],m[5],m[6]);cam.F.set(-m[8],-m[9],-m[10])}
@@ -151,7 +151,7 @@ async sky({m:c}){const g=new T.Group,K=f(...c);const VO=`vec3 vo(vec2 x){vec2 n=
  return{g,h:17,up(){}}}
 };
 function tri(g){const n=g.attributes.position.count;g.setIndex([...Array(n).keys()]);return g}
-{const e0=L.eclipse;L.eclipse=async c=>(await import('./film_dog.js?v=20270101113703')).aura(c,e0)}
+{const e0=L.eclipse;L.eclipse=async c=>(await import('./film_dog.js?v=20270101114100')).aura(c,e0)}
 /* 뽑는 순간: 빛기둥, 퍼지는 고리, 솟는 조각, 모여드는 빛. 색은 uniform이라 새로 만들지 않는다 */
 const KU='uniform vec3 kC;uniform float kT;';const ku=()=>({kC:{value:new V(1,1,1)},kT:{value:0}});
 export function pop(){const g=new T.Group,u=ku(),o={uh:KU,u};

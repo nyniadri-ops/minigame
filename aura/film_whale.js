@@ -1,5 +1,5 @@
 /* 별고래: 하늘이 통째로 비치는 바다, 작은 배, 그 밑을 지나가는 것 */
-import*as K from './cut.js?v=20270101113703';import*as Z from './kit.js?v=20270101113703';import{halo}from './extra.js?v=20270101113703';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X}=K;
+import*as K from './cut.js?v=20270101114100';import*as Z from './kit.js?v=20270101114100';import{halo}from './extra.js?v=20270101114100';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X}=K;
 export const DUR=[3.6,2.8,1.7,1.5,3.9,1.7,2.7,1.5];
 const SKY=`uniform float mw;vec3 SKY(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(.050,.120,.30),vec3(.006,.014,.060),pow(y,.45));c+=vec3(.06,.30,.42)*exp(-y*9.)*.55;vec3 n0=normalize(vec3(.62,.50,.60));float b=dot(d,n0);float bd=exp(-b*b*11.);vec2 q=vec2(atan(d.z,d.x)*2.2,b*5.);float n=fb(q*1.6+fb(q*3.)*.7),n2=fb(q*4.2+3.);c+=bd*(vec3(.16,.26,.62)*smoothstep(.25,.8,n)+vec3(.52,.24,.50)*smoothstep(.5,.85,n2)*.55)*mw;c*=1.-bd*.55*smoothstep(.52,.72,fb(q*2.7+9.))*mw;c+=stars(d,90.,.955)*1.1+stars(d,210.,.962-.05*bd)*.6+stars(d,38.,.985)*2.6;return c;}`;
 const ARC=`vec3 ARC(float k){return vec3(mix(-27.,25.,k),-15.+170.*k*(1.-k),mix(-44.,-30.,k));}`,arc=(k,v)=>v.set(mix(-27,25,k),-15+170*k*(1-k),mix(-44,-30,k));
