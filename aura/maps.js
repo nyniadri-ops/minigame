@@ -1,5 +1,5 @@
 /* 맵들: 벚꽃 골짜기, 얼음 바다, 불의 땅, 하늘 정원, 전쟁터 */
-import*as E from './eng.js?v=20270101152437';import*as A from './act.js?v=20270101152437';import*as X from './vfx.js?v=20270101152437';import{SU}from './stage.js?v=20270101152437';import{TIPS}from './tips.js?v=20270101152437';
+import*as E from './eng.js?v=20270101153926';import*as A from './act.js?v=20270101153926';import*as X from './vfx.js?v=20270101153926';import{SU}from './stage.js?v=20270101153926';import{TIPS}from './tips.js?v=20270101153926';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join();
 const ou={uh:'uniform vec3 ac;uniform float am;',u:{ac:SU.ac,am:SU.am}},L3=x=>({r:x,toString:()=>x});
 const VOR=(p,w)=>`float d1=9.,d2=9.;vec2 vi=vec2(0.);{vec2 w2=${p};vec2 g0=floor(w2),f0=fract(w2);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o0=vec2(float(i),float(j));vec2 q0=o0+vec2(hs(g0+o0),hs(g0+o0+7.3))-f0;float l0=dot(q0,q0);if(l0<d1){d2=d1;d1=l0;vi=g0+o0;}else if(l0<d2)d2=l0;}}float ce=sqrt(d2)-sqrt(d1);`;

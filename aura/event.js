@@ -1,16 +1,16 @@
 /* 어드민 어뷰즈: 관리자가 부르면 방에 있는 모두의 화면에서 벌어지는 일들 */
-import*as E from './eng.js?v=20270101152437';import*as A from './act.js?v=20270101152437';import*as X from './vfx.js?v=20270101152437';import*as L from './list.js?v=20270101152437';import*as SN from './snd.js?v=20270101152437';
+import*as E from './eng.js?v=20270101153926';import*as A from './act.js?v=20270101153926';import*as X from './vfx.js?v=20270101153926';import*as L from './list.js?v=20270101153926';import*as SN from './snd.js?v=20270101153926';
 const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 /* b: 몸 크기, ab: 오라 크기, gr: 중력 */
 export const st={b:1,ab:1,gr:1,tb:1,ug:0,til:0};let H={},fx=[],q=[],on=0,lit=0;
 export const live=()=>Date.now()<st.til,title={cnt:'카운트다운',sky:'하늘에 뜬 오라',rain:'메테오 폭격',herd:'별고래 떼',big:'모두 거인',moon:'무중력',orbs:'하늘에서 오라가 떨어진다',fire:'불꽃놀이',hole:'블랙홀',bolt:'벼락 세례'};
 export const setup=h=>{H=h};
 const add=(g,T_,up,off)=>{R.scene.add(g);const o={g,t:0,T:T_,up,off,ms:[]};g.traverse(m=>{if(m.isMesh||m.isInstancedMesh){m.frustumCulled=false;o.ms.push(m)}});fx.push(o);return o},pw=(o,v)=>{for(const m of o.ms)if(m.material.uniforms?.pw)m.material.uniforms.pw.value=v};
-const say=(a,b)=>H.notice(a,b||''),lo=()=>H.slow()?1:0;
+const say=(a,b,k)=>H.notice(a,b||'',k),lo=()=>H.slow()?1:0;
 const F={
 cnt(){let n=10;const go=()=>{if(n<1){say('시작','');SN.play('boom',{v:1,w:.6});H.shake(1.2);return}say(String(n),'어드민 어뷰즈까지');SN.play('tick',{v:.9,r:n<4?1.5:1,j:0});SN.play('heart',{v:n<4?.9:.5});n--;q.push({t:1,f:go})};go()},
 /* 고른 오라를 산만 하게 */
-async sky(k){say(L.name(k),'하늘을 뒤덮었다');SN.play('swell',{v:1});const a=await X.aura(k),s=a.h>20?4.6:a.h>12?6.4:8.5,g=new T.Group,B=H.map()==='temple'?13:7;H.look(-.24);g.rotation.x=.30;a.g.visible=true;a.g.scale.setScalar(s);g.add(a.g);g.position.set(0,0,-92);if(lo())a.lod(1);const Y=a.h*s;SN.play('boom',{v:1,w:.9,d:1.2,r:.6});add(g,55,(o,dt,t)=>{const e=1-Math.pow(1-cl(o.t/6,0,1),3),x=sm(50,55,o.t);g.position.y=mix(-Y*1.05,B,e)-(Y+B)*1.1*x*x;if(o.t<6)H.shake(.55*(1-o.t/6)+.12);a.up(dt,t);a.pw(1)},()=>a.off())},
+async sky(k){say(L.name(k),'하늘을 뒤덮었다',k);SN.play('swell',{v:1});const a=await X.aura(k),s=a.h>20?4.6:a.h>12?6.4:8.5,g=new T.Group,B=H.map()==='temple'?13:7;H.look(-.24);g.rotation.x=.30;a.g.visible=true;a.g.scale.setScalar(s);g.add(a.g);g.position.set(0,0,-92);if(lo())a.lod(1);const Y=a.h*s;SN.play('boom',{v:1,w:.9,d:1.2,r:.6});add(g,55,(o,dt,t)=>{const e=1-Math.pow(1-cl(o.t/6,0,1),3),x=sm(50,55,o.t);g.position.y=mix(-Y*1.05,B,e)-(Y+B)*1.1*x*x;if(o.t<6)H.shake(.55*(1-o.t/6)+.12);a.up(dt,t);a.pw(1)},()=>a.off())},
 /* 메테오 폭격 */
 async rain(){say('메테오 폭격','');SN.play('swell',{v:1,r:.8});const M=await A.mdl('met',self.VER||''),g=new T.Group,n=lo()?16:34,K='3.7,.95,.16',FL=`float l=fract(s.y+t*(.16+.09*s.z));float cyc=floor(s.y+t*(.16+.09*s.z));float a=(s.x+fract(cyc*.377))*6.28318*3.;float R_=15.+62.*fract(s.w+cyc*.618);vec3 e0=vec3(sin(a)*R_,.0,cos(a)*R_);vec3 dd=normalize(vec3(.42,.80,-.42));float y=max(0.,1.-l/.72)*95.;float sz=1.3+3.4*s.z;`,A0=new Float32Array(n*4);for(let i=0;i<n;i++){A0[i*4]=(i+.5)/n;A0[i*4+1]=(i*.618)%1;A0[i*4+2]=(i*.381+.2)%1;A0[i*4+3]=(i*.77+.1)%1}
  const so=X.solid(M,n,`${FL}p=e0+dd*(y+sz*.3);z=sz*step(l,.74);ro=ax(s.yzw-.4,t*(2.+3.*s.y));`,{m:[3.7,.95,.16],a:[.3,.12,.05],w:[1,.7,.3]},{ns:2.,bu:.5,d:.3,fs:`float q1=abs(fb(lp.xy*2.1+lp.z*1.7)-.5);o+=vec3(${K})*(smoothstep(.06,.0,q1)*1.6+.45);`});so.geometry.attributes.s.array.set(A0);g.add(so);
