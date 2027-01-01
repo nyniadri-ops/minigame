@@ -1,5 +1,5 @@
 /* 맵을 잇는 문들. 걸어 들어가면 그 맵으로 간다 */
-import*as E from './eng.js?v=20270101185743';import*as W from './stage.js?v=20270101185743';import*as A from './act.js?v=20270101185743';import*as X from './vfx.js?v=20270101185743';import*as L from './list.js?v=20270101185743';
+import*as E from './eng.js?v=20270101193636';import*as W from './stage.js?v=20270101193636';import*as A from './act.js?v=20270101193636';import*as X from './vfx.js?v=20270101193636';import*as L from './list.js?v=20270101193636';
 const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,ANG=[-66,-33,0,33,66].map(a=>a*PI/180),RD_=k=>k==='lobby'?40:24.6;
 export const HUE={lobby:[.55,1.9,.75],valley:[2.6,.85,1.6],ice:[.45,1.9,2.5],fire:[3.4,.95,.14],star:[1.35,.75,3.1],war:[2.8,.75,.22]};
 let g=null,P=[],tags=[],cur='',M=null;const TX={};
