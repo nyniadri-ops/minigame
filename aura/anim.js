@@ -1,4 +1,4 @@
-import*as E from './eng.js?v=20270101092302';import*as A from './act.js?v=20270101092302';import*as P from './prop.js?v=20270101092302';const{T}=E,V=T.Vector3,Qn=T.Quaternion;
+import*as E from './eng.js?v=20270101095942';import*as A from './act.js?v=20270101095942';import*as P from './prop.js?v=20270101095942';const{T}=E,V=T.Vector3,Qn=T.Quaternion;
 const cl=(a,b,c)=>a<b?b:a>c?c:a,mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},S=Math.sin,C=Math.cos,PI=Math.PI;
 const v0=new V,v1=new V,v2=new V,v3=new V,v4=new V,q0=new Qn,q1=new Qn,q2=new Qn,e0=new T.Euler,m0=new T.Matrix4,Y=new V(0,1,0);
 /* 두 마디를 목표점에 닿게 굽힌다 (세계 좌표) */
@@ -95,12 +95,13 @@ export class Cape{constructor(man,col='#7a2c22',tr='#c9a55a',len=.98){this.man=m
   this.m=new T.Mesh(G,this.mat);this.m.castShadow=this.m.receiveShadow=true;this.m.frustumCulled=false;E.R.scene.add(this.m);this.len=len*man.k;this.init=0;this.w=.44*man.k}
  off(){this.m.removeFromParent();this.G.dispose()}
  up(dt,vel,gl){const{W,H,p,o}=this,c=this.man.B.chest,M=c.matrixWorld,k=this.man.k,st=this.len/(H-1);const top=[];for(let i=0;i<W;i++){const u=i/(W-1)*2-1;top.push(new V(u*.17,.155-.015*Math.abs(u),-.075-.045*(1-u*u)).applyMatrix4(M))}if(!this.init||Math.abs(p[0]-top[0].x)>4||Math.abs(p[2]-top[0].z)>4||Math.abs(p[1]-top[0].y)>5){for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=(j*W+i)*3;p[a]=o[a]=top[i].x;p[a+1]=o[a+1]=top[i].y-j*st;p[a+2]=o[a+2]=top[i].z}this.init=1}
-  const n=Math.min(3,Math.max(1,Math.round(dt/.011))),h=dt/n,t=E.U.t.value,wx=1.4+S(t*.9)*1.1,wz=.8+C(t*.7)*.9,back=v0.set(0,0,-1).transformDirection(M),bx=back.x,bz=back.z,hip=this.man.B.hips.getWorldPosition(new V);
+  this.ac=Math.min(.085,(this.ac||0)+dt);const h=.0125,n=Math.floor(this.ac/h);this.ac-=n*h;const t=E.U.t.value,wx=1.4+S(t*.9)*1.1,wz=.8+C(t*.7)*.9,back=v0.set(0,0,-1).transformDirection(M),bx=back.x,bz=back.z,hip=this.man.B.hips.getWorldPosition(new V);
   for(let q=0;q<n;q++){for(let j=1;j<H;j++)for(let i=0;i<W;i++){const a=(j*W+i)*3,f=S(t*5+j*.8+i*.5)*.7;let vx=(p[a]-o[a])*.965,vy=(p[a+1]-o[a+1])*.965,vz=(p[a+2]-o[a+2])*.965;o[a]=p[a];o[a+1]=p[a+1];o[a+2]=p[a+2];const g=gl?-2:-11;p[a]+=vx+(wx*(1+f)*.8+bx*(gl?9:1.2))*h*h;p[a+1]+=vy+(g+(gl?6:0))*h*h;p[a+2]+=vz+(wz*(1+f)*.8+bz*(gl?9:1.2))*h*h}
    for(let i=0;i<W;i++){const a=i*3;p[a]=o[a]=top[i].x;p[a+1]=o[a+1]=top[i].y;p[a+2]=o[a+2]=top[i].z}
    for(let it=0;it<3;it++){for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=(j*W+i)*3;for(const[di,dj]of[[1,0],[0,1]]){const i2=i+di,j2=j+dj;if(i2>=W||j2>=H)continue;const b=(j2*W+i2)*3,l=di?this.w*(.78+.62*j/(H-1))*(gl?1.6:1)/(W-1):st;let dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2];const d=Math.hypot(dx,dy,dz)||1e-5,e=(d-l)/d*(j===0?1:.5);if(j)p[a]+=dx*e,p[a+1]+=dy*e,p[a+2]+=dz*e;if(j2)p[b]-=dx*e*(j===0?1:1),p[b+1]-=dy*e,p[b+2]-=dz*e}}
     /* 몸 뒤로 밀기 */
     for(let j=1;j<H;j++)for(let i=0;i<W;i++){const a=(j*W+i)*3;if(!gl){const dx=p[a]-hip.x,dz=p[a+2]-hip.z,r=(.155+.13*j/(H-1))*k,d=Math.hypot(dx,dz),b=dx*bx+dz*bz,mn=(.13+.06*j/(H-1))*k;if(d<r){const e=(r-d)/(d||1e-4);p[a]+=dx*e;p[a+2]+=dz*e}if(b<mn){p[a]+=bx*(mn-b)*.6;p[a+2]+=bz*(mn-b)*.6}}const gy=this.gy;if(gy!==undefined&&p[a+1]<gy+.05)p[a+1]=gy+.05}}}
+  if(!n)for(let i=0;i<W;i++){p[i*3]=top[i].x;p[i*3+1]=top[i].y;p[i*3+2]=top[i].z}
   const X=this.G.attributes.position.array;X.set(p);this.G.attributes.position.needsUpdate=true;this.G.computeVertexNormals()}}
 /* ---- 다리 많은 것들 */
 export class Bug{constructor(M,o={}){this.o=A.make(M,o);this.B=this.o.B;this.g=this.o.g;this.u=this.o.u;this.k=o.scale||1;this.g.scale.setScalar(this.k);this.L=[];this.t=Math.random()*9;for(const n in this.B){const m=/^l(\d)([LR])a$/.exec(n);if(!m)continue;const a=this.B[n],b=this.B[n.slice(0,-1)+'b'],c=this.B[n.slice(0,-1)+'c'],tip=M.tips?M.tips[n.slice(0,-1)]:null;this.L.push({a,b,c,i:+m[1],s:m[2]==='L'?1:-1,h:a.at,ua:b.at.clone().sub(a.at).normalize(),ub:c.at.clone().sub(b.at).normalize(),la:a.at.distanceTo(b.at),lb:b.at.distanceTo(c.at),hm:tip||null,p:new V,f:new V,st:1})}
