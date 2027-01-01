@@ -1,5 +1,5 @@
 /* 조선제일신 서강, 그리고 서강과 J1YXN이 만났을 때(천지개벽): 스티커 그림 없이 쇠와 빛과 구름으로만 */
-import*as E from './eng.js?v=20270101215941';import*as A from './act.js?v=20270101215941';import*as N from './anim.js?v=20270101215941';import{jyRig}from './more.js?v=20270101215941';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270101215941';
+import*as E from './eng.js?v=20270102015205';import*as A from './act.js?v=20270102015205';import*as N from './anim.js?v=20270102015205';import{jyRig}from './more.js?v=20270102015205';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102015205';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const OPQ={opaque:1,solid:1,mat:{depthWrite:true,blending:T.NoBlending,transparent:false},ro:0};
 /* 갈고닦은 쇠: 둘레의 하늘과 지평선이 비친다 */
@@ -106,3 +106,4 @@ async duo(r){const g=new T.Group,lo=den()<.8,v=ver(),[[A7,GS,JY],ph]=await Promi
   g.updateWorldMatrix(true,false);SG.updateMatrixWorld(true);JG.updateMatrixWorld(true);B.handL.getWorldPosition(v1);g.worldToLocal(v1);B1.position.copy(v1);v2.set(0,-2.55,.1).applyMatrix4(J.aR.matrixWorld);g.worldToLocal(v2);B2.position.copy(v2);const cl_=.03*S(t*23)*P.cl.value;B1.rotation.set(.10,0,-.52+cl_);B2.rotation.set(.10,0,.52-cl_);
   /* 두 칼이 만나는 곳 */const a=Math.tan(.52),xm=(v1.x+v2.x)/2,hy=(Math.abs(v2.x-v1.x)/2)/a;cx.value.set(xm,Math.min(Math.max(v1.y,v2.y)+Math.max(3,hy),34),(v1.z+v2.z)/2+.8)}}}
 });
+export{big,ring,words,fonts,cursor};

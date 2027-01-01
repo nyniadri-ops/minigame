@@ -1,7 +1,7 @@
 /* 맵을 잇는 문들. 걸어 들어가면 그 맵으로 간다 */
-import*as E from './eng.js?v=20270101215941';import*as W from './stage.js?v=20270101215941';import*as A from './act.js?v=20270101215941';import*as X from './vfx.js?v=20270101215941';import*as L from './list.js?v=20270101215941';
-const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,ANG=[-66,-33,0,33,66].map(a=>a*PI/180),RD_=k=>k==='lobby'?40:24.6;
-export const HUE={lobby:[.55,1.9,.75],valley:[2.6,.85,1.6],ice:[.45,1.9,2.5],fire:[3.4,.95,.14],star:[1.35,.75,3.1],war:[2.8,.75,.22]};
+import*as E from './eng.js?v=20270102015205';import*as W from './stage.js?v=20270102015205';import*as A from './act.js?v=20270102015205';import*as X from './vfx.js?v=20270102015205';import*as L from './list.js?v=20270102015205';
+const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,ANG=[-78,-52,-26,0,26,52,78].map(a=>a*PI/180),RD_=k=>k==='lobby'?40:24.6;
+export const HUE={lobby:[.55,1.9,.75],valley:[2.6,.85,1.6],ice:[.45,1.9,2.5],fire:[3.4,.95,.14],star:[1.35,.75,3.1],war:[2.8,.75,.22],olymp:[3.1,1.9,.6],under:[.4,2.6,1.6]};
 let g=null,P=[],tags=[],cur='',M=null;const TX={};
 export const list=()=>P;/* 놀이를 할 때는 문을 치운다 */let hd=false;export const hide=v=>{hd=v;if(g)g.visible=!v};
 export async function build(k,open){cur=k;if(g){g.removeFromParent();g.traverse(o=>{if(o.isMesh&&o.material.dispose)o.material.dispose()})}for(const t of tags)t.remove();tags=[];P=[];g=new T.Group;M??=await A.mdl('pgate',self.VER||'');const box=document.querySelector('#tg');
