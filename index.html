@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서강의 미니게임</title>
-<meta name="description" content="친구와 온라인으로 하는 오라 RNG, 나만 안 보이는 나, 운빨 결투, 장사대결">
+<meta name="description" content="친구와 온라인으로 하는 진짜를 찾아라, 오라 RNG, 나만 안 보이는 나, 운빨 결투, 장사대결">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--sky1:light-dark(#1f8fff,#14123f);--sky2:light-dark(#b9ecff,#7a4fa8);--ink:#10131c}
@@ -36,7 +36,7 @@ button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:no
 @media(max-width:560px){#full,#man{padding:0 11px}#back{padding-right:4px}}
 </style>
 <main id="home"><h1>서강의 미니게임</h1><canvas id="world" aria-hidden="true"></canvas>
-<div id="games"><div class="gs"><button class="g" data-g="aura"><span><b>오라 RNG</b><small>친구들이랑 오라 뽑고, 둘이 붙어서 섞기</small></span><em>플레이</em></button><button class="g" data-g="hide"><span><b>나만 안 보이는 나</b><small>내 화면에만 내가 없는 정신없는 주방</small></span><em>플레이</em></button><button class="g" data-g="luck"><span><b>운빨 결투</b><small>스킬 뽑아서 친구들이랑 3대3</small></span><em>플레이</em></button><button class="g" data-g="shop"><span><b>장사대결</b><small>15분 동안 뭐든 적어서 키우는 내 가게</small></span><em>플레이</em></button></div></div></main>
+<div id="games"><div class="gs"><button class="g" data-g="real"><span><b>진짜를 찾아라</b><small>펭귄 100마리 속에 숨은 친구 찾기</small></span><em>플레이</em></button><button class="g" data-g="aura"><span><b>오라 RNG</b><small>친구들이랑 오라 뽑고, 둘이 붙어서 섞기</small></span><em>플레이</em></button><button class="g" data-g="hide"><span><b>나만 안 보이는 나</b><small>내 화면에만 내가 없는 정신없는 주방</small></span><em>플레이</em></button><button class="g" data-g="luck"><span><b>운빨 결투</b><small>스킬 뽑아서 친구들이랑 3대3</small></span><em>플레이</em></button><button class="g" data-g="shop"><span><b>장사대결</b><small>15분 동안 뭐든 적어서 키우는 내 가게</small></span><em>플레이</em></button></div></div></main>
 <div id="play" hidden><div id="bar"><button id="back">서강의 미니게임</button><span><button id="man">설명서</button><button id="lock" hidden></button><button id="full">전체화면</button></span></div><section id="luck"></section><section id="shop"></section><section id="hide"></section></div>
 <div id="veil"></div>
 
@@ -2075,7 +2075,7 @@ function open(id){off?.();$('luck').style.display=$('shop').style.display=$('hid
 function close(){off?.();off=null;$('play').hidden=true;$('home').hidden=false;zoom=zoomTo=0;kick()}
 if(/^#[rsmh]\d{5}$/.test(location.hash))history.replaceState(null,'',{s:'#shop',m:'#home',h:'#hide',r:'#luck'}[location.hash[1]]);
 const route=()=>{const id=location.hash.slice(1);GM[id]?open(id):close()};
-$('games').onclick=e=>{const b=e.target.closest('.g');if(!b)return;const id=b.dataset.g;if(id==='aura'){location.href='aura/';return}const g=LT.find(g=>g.ch==='임');aim=g&&[g.x,g.y+5,g.z];const v=$('veil'),m=still.matches||!P?0:1;zoomTo=1;kick();setTimeout(()=>v.classList.add('on'),480*m);setTimeout(()=>{location.hash=id;setTimeout(()=>v.classList.remove('on'),100)},860*m)};
+$('games').onclick=e=>{const b=e.target.closest('.g');if(!b)return;const id=b.dataset.g;if(id==='aura'||id==='real'){location.href=id+'/';return}const g=LT.find(g=>g.ch==='임');aim=g&&[g.x,g.y+5,g.z];const v=$('veil'),m=still.matches||!P?0:1;zoomTo=1;kick();setTimeout(()=>v.classList.add('on'),480*m);setTimeout(()=>{location.hash=id;setTimeout(()=>v.classList.remove('on'),100)},860*m)};
 $('back').onclick=()=>location.hash='home';
 /* 전체화면 */
 const de=document.documentElement,fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement,fsGo=de.requestFullscreen||de.webkitRequestFullscreen;let mvT=0;if(!fsGo)$('full').hidden=true;
@@ -2109,5 +2109,5 @@ let el=null;const close=()=>{el?.remove();el=null},open=()=>{close();const m=M[l
 document.getElementById('man').onclick=()=>{document.getElementById('man').blur();open()};addEventListener('hashchange',close);addEventListener('keydown',e=>{if(el){if(e.key==='Escape')close();e.stopPropagation()}},true)}
 </script><script>
 /* 새 버전이 올라오면, 게임 중이 아닐 때 저절로 바꾼다. 쓰던 방은 그대로 이어진다 */
-{const V='20270101095329';let nw='';const ck=async()=>{if(nw||!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),t=r.ok?(await r.text()).trim():'';if(/^\d{14}$/.test(t)&&t>V)nw=t}catch(e){}},go=()=>{if(!nw||document.hidden||window.SGbusy?.())return;const a=document.activeElement;if(a?.tagName==='INPUT'&&a.value)return;try{if(sessionStorage.getItem('sg-up')===nw)return;sessionStorage.setItem('sg-up',nw)}catch(e){return}location.replace(location.pathname+'?v='+nw+location.hash)};setInterval(ck,30000);setTimeout(ck,4000);setInterval(go,2000)}
+{const V='20270101104302';let nw='';const ck=async()=>{if(nw||!/^https?:$/.test(location.protocol))return;try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'}),t=r.ok?(await r.text()).trim():'';if(/^\d{14}$/.test(t)&&t>V)nw=t}catch(e){}},go=()=>{if(!nw||document.hidden||window.SGbusy?.())return;const a=document.activeElement;if(a?.tagName==='INPUT'&&a.value)return;try{if(sessionStorage.getItem('sg-up')===nw)return;sessionStorage.setItem('sg-up',nw)}catch(e){return}location.replace(location.pathname+'?v='+nw+location.hash)};setInterval(ck,30000);setTimeout(ck,4000);setInterval(go,2000)}
 </script></body></html>
