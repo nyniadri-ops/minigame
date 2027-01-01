@@ -1,5 +1,5 @@
 /* 한 편 한 편 따로 찍은 장면들 (1) */
-import*as Q from './fkit.js?v=20270101183758';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
+import*as Q from './fkit.js?v=20270101185410';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
 const SKL=c=>`vec3 SKY(vec3 d){return mix(bg,top,pow(max(d.y,0.),.45))${c||''};}`;
 const F={
 /* 금 간 신: 언덕인 줄 알고 걷던 곳이 신의 머리 위였다 */

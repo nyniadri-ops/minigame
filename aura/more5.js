@@ -1,5 +1,5 @@
 /* 어느 맵에서나 나오는 새 오라 열 */
-import*as E from './eng.js?v=20270101183758';import*as A from './act.js?v=20270101183758';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101183758';
+import*as E from './eng.js?v=20270101185410';import*as A from './act.js?v=20270101185410';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101185410';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const CRK=`float d1=9.,d2=9.;{vec2 w2=d*5.+vec2(vn(d*9.),vn(d*9.+4.))*.7;vec2 g0=floor(w2),f0=fract(w2);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o0=vec2(float(i),float(j));vec2 q0=o0+vec2(hs(g0+o0),hs(g0+o0+7.3))-f0;float l0=dot(q0,q0);if(l0<d1){d2=d1;d1=l0;}else if(l0<d2)d2=l0;}}float cr=smoothstep(.10,.0,sqrt(d2)-sqrt(d1));`;
 const mist=(n,c,R0,R1,y,z0,zz=0,al=.5,sol=.3)=>parts(n,`float a=s.x*60.+t*.05;float R_=${f(R0)}+${f(R1)}*s.w;p=vec3(sin(a)*R_,.3+${f(y)}*s.z,cos(a)*R_+${f(zz)});z=${f(z0)}*(.7+.8*s.y);an=s.y*6.+t*.05;c=vec4(vec3(${f(...c)})*(.5+s.z),${f(al)});`,'smoke',{solid:sol,ro:16});
