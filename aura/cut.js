@@ -1,5 +1,5 @@
 /* 컷신: 전혀 다른 세계에서 찍는 짧은 애니메이션. 여기는 공용 도구 */
-import*as E from './eng.js?v=20270101193953';import*as A from './act.js?v=20270101193953';import*as N from './anim.js?v=20270101193953';import*as X from './vfx.js?v=20270101193953';import*as SN from './snd.js?v=20270101193953';
+import*as E from './eng.js?v=20270101195834';import*as A from './act.js?v=20270101195834';import*as N from './anim.js?v=20270101195834';import*as X from './vfx.js?v=20270101195834';import*as SN from './snd.js?v=20270101195834';
 export{E,A,N,X,SN};export const{T,R,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b=0,c=1)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},eo=k=>1-(1-cl(k))**3,ei=k=>cl(k)**3,v3=(a)=>new V(...a),VER=self.VER||'';
 const NOI=E.NOI;
 /* 한 세계가 함께 쓰는 빛과 안개 */
@@ -68,6 +68,6 @@ export class Film{constructor(w,shots){this.w=w;this.sh=shots;this.t=0;this.i=-1
  draw(){X.camUp(this.w.cam);E.draw(this.w.S,this.w.cam)}
  off(){X.NFU.value=1;if(this.au)this.au.stop();const f=R.fin;for(const k of['imp','spd','bk','fl','gr'])f[k].value=0;R.dof.ap.value=0;this.w.S.traverse(o=>{if(o.geometry&&o.userData.own)o.geometry.dispose();if(o.material&&!o.isSkinnedMesh)o.material.dispose()})}}
 /* 주인공: 내가 고른 캐릭터 */
-export async function hero(w,name){const m=new N.Man(await A.mdl(name,VER));w.S.add(m.g);return m}
+export const DR={me:'',ch:''};export async function hero(w,name){const M=await A.mdl(name,VER),m=new N.Man(M);if(DR.me&&name===DR.ch){const d=await import('./dress.js?v=20270101195834');d.put(m,M,DR.me)}w.S.add(m.g);return m}
 /* 광장에서 쓰는 오라도 같은 재질로 만든다: 광장의 빛을 그대로 물려받는 작은 세계 */
 export const here=g=>({S:g,up_:[],u:{tm:U.t,eye:U.eye,key:U.sunD,keyC:{value:new T.Color(.25,.22,.25)},bg:U.fogC,top:U.fogC,fd:{value:.0004},gnd:{value:new T.Color(.05,.05,.06)}}});
