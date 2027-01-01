@@ -1,5 +1,5 @@
 /* 먹으로 그린 남극: 눈밭, 얼음 언덕, 안개 낀 산, 붉은 해 */
-import*as K from './cut.js?v=20270101104349';import{HOLES,HR,RAD}from './crowd.js?v=20270101104349';const{T,E,R,U,mix,cl,sm,PI,S,C,VER,vnoise:vn}=K;const V=T.Vector3,NOI=E.NOI;
+import*as K from './cut.js?v=20270101105308';import{HOLES,HR,RAD}from './crowd.js?v=20270101105308';const{T,E,R,U,mix,cl,sm,PI,S,C,VER,vnoise:vn}=K;const V=T.Vector3,NOI=E.NOI;
 const hole=(x,z)=>{let m=9;for(const[a,b]of HOLES)m=Math.min(m,Math.hypot(x-a,z-b)/HR);return m};
 export const gy=(x,z)=>{const r=Math.hypot(x,z),a=Math.atan2(z,x),base=(vn(x*.16+3,z*.16+8)-.5)*.34*sm(0,6,r)+(vn(x*.5,z*.5)-.5)*.05,k=sm(RAD+1.2,RAD+8,r),j=vn(Math.cos(a)*3.1+9,Math.sin(a)*3.1+4),q=Math.abs(vn(x*.22+40,z*.22)-.5)*2;let h=base*(1-k)+k*((.5+j*4.2)*(.55+.6*(1-q))+Math.max(0,r-28)*.05*(vn(x*.03,z*.03)+.3));const m=hole(x,z);if(m<1.5)h=mix(-.9,mix(.10,h,sm(1.10,1.5,m)),sm(.80,1.04,m));return h};
 export const SUN=[-.52,.235,-.82];

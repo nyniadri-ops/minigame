@@ -1,5 +1,5 @@
 /* 펭귄 백 마리: 씨앗 하나로 모두 같은 움직임을 계산한다. 사람도 똑같은 몸을 쓴다 */
-import*as K from './cut.js?v=20270101104349';const{T,E,A,N,U,mix,cl,sm,eo,PI,S,C,VER}=K;
+import*as K from './cut.js?v=20270101105308';const{T,E,A,N,U,mix,cl,sm,eo,PI,S,C,VER}=K;
 export const NP=100,RAD=16.5,SPD=1.05,TURN=3.4,HOLES=[[-7.5,3.2],[6.8,-6.2],[3.2,9.4]],HR=1.25;
 /* ---------- 어디서나 똑같이 나오는 난수와 계획 ---------- */
 const rng=s=>{s=(s>>>0)||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}};
@@ -15,7 +15,7 @@ export function plan(seed,i,F){const r=rng(seed*131+i*9973+7),hub=rng(seed*17+3)
  const go=(x1,z1,bend)=>{const dx=x1-x,dz=z1-z,L=len(dx,dz);if(L<.5)return false;const cx=(x+x1)/2-dz*bend,cz=(z+z1)/2+dx*bend;if(crossH(x,z,cx,cz,x1,z1))return false;let l=0,px=x,pz=z;for(let k=1;k<=16;k++){const u=k/16,A0=(1-u)*(1-u),B0=2*u*(1-u),C0=u*u,nx=A0*x+B0*cx+C0*x1,nz=A0*z+B0*cz+C0*z1;l+=len(nx-px,nz-pz);px=nx;pz=nz}J.push({t,d:l/SPD,k:1,x,z,cx,cz,x1,z1,a});t+=l/SPD;const ex=x1-cx,ez=z1-cz;a=Math.atan2(ex,ez);x=x1;z=z1;return true};
  const rest=(k,d,da=0)=>{J.push({t,d,k,x,z,a,da});t+=d;a+=da};
  rest(0,r()*3);
- while(t<230){const f=mine[0];if(f&&t>f.t-2){mine.shift();const dx=x-f.x,dz=z-f.z,l=len(dx,dz)||1;if(l<14&&go(f.x+dx/l*.42,f.z+dz/l*.42,(r()-.5)*.3)){const at=Math.atan2(f.x-x,f.z-z);J.push({t,d:1.5,k:6,x,z,a:at,fj:f.j});t+=1.5;a=at;continue}}
+ while(t<330){const f=mine[0];if(f&&t>f.t-2){mine.shift();const dx=x-f.x,dz=z-f.z,l=len(dx,dz)||1;if(l<14&&go(f.x+dx/l*.42,f.z+dz/l*.42,(r()-.5)*.3)){const at=Math.atan2(f.x-x,f.z-z);J.push({t,d:1.5,k:6,x,z,a:at,fj:f.j});t+=1.5;a=at;continue}}
   const q=r();if(q<.56){let ok=false;for(let n=0;n<8&&!ok;n++){let p;if(r()<.34){const h=H[(r()*6|0)],d=disc(r,3.2);p=[h[0]+d[0],h[1]+d[1]]}else{const d=disc(r,1),m=1.4+r()*5;p=[x+d[0]*m,z+d[1]*m]}if(clear(p[0],p[1],.5)&&len(p[0]-x,p[1]-z)<8)ok=go(p[0],p[1],(r()-.5)*.7)}if(!ok)rest(0,1)}
   else if(q<.77)rest(0,.7+r()*2.6,r()<.4?(r()-.5)*2.4:0);else if(q<.85)rest(6,1.4+r()*1.4);else if(q<.90)rest(3,DUR[3]);else if(q<.935)rest(4,DUR[4]);else if(q<.97)rest(2,DUR[2]+r()*2.4);else if(q<.982)rest(5,DUR[5]);else rest(7,1.8+r())}
  return J}

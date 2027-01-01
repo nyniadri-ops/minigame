@@ -1,5 +1,5 @@
 /* 오라: 겹겹이 쌓는 효과. 움직임은 거의 다 그래픽카드가 계산한다 */
-import*as E from './eng.js?v=20270101104349';import*as A from './act.js?v=20270101104349';import*as P from './prop.js?v=20270101104349';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+import*as E from './eng.js?v=20270101105308';import*as A from './act.js?v=20270101105308';import*as P from './prop.js?v=20270101105308';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const NO=E.NOI+'float rd(float n){return fract(sin(n*127.1)*43758.5453);}vec3 rd3(float n){return vec3(rd(n),rd(n+17.3),rd(n+41.7));}mat2 rt2(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}';
 const base=(o,u)=>({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{tm:U.t,pw:{value:1},cR:{value:new V},cU:{value:new V},...u},...o});
 export const cam={R:new V,U:new V,F:new V};export function camUp(c=R.cam){const m=c.matrixWorld.elements;cam.R.set(m[0],m[1],m[2]);cam.U.set(m[4],m[5],m[6]);cam.F.set(-m[8],-m[9],-m[10])}

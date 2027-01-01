@@ -1,5 +1,5 @@
 /* 소리: 녹음한 것만 쓴다 */
-let ac=null,out,mus,B={},ms=null,V={m:.9,b:.5};const L=['whistle','honk0','honk1','honk2','crowd','throw','snow','pop','bad','st0','st1','st2','st3','eat','fish','ui','drum','tick','mus'];
+let ac=null,out,mus,B={},ms=null,V={m:.9,b:.5};const L=['whistle','honk0','honk1','honk2','crowd','throw','snow','pop','bad','st0','st1','st2','st3','eat','fish','ui','drum','tick','growl','mus'];
 export function start(){if(ac){if(ac.state!=='running')ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}out=ac.createGain();out.gain.value=V.m;out.connect(ac.destination);mus=ac.createGain();mus.gain.value=V.b*.55;mus.connect(ac.destination);for(const k of L)fetch('s/'+k+'.mp3'+(self.VER||'')).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{B[k]=b;if(k==='mus')music()}).catch(()=>{})}
 export function vol(m,b){V={m,b};if(ac){out.gain.value=m;mus.gain.value=b*.55}}
 export const me={x:0,z:0,yaw:0};
