@@ -7,8 +7,8 @@ export const name=k=>{const[a,b]=k.split('*');if(!b)return BY[a].n;return a===b?
 /* 그림 모음(th.webp) 안에서의 자리. 새 오라는 뒤에 붙인다 */
 export const TH='dust firefly leaf bubble snow ember petal bolt saturn crystal phoenix swords dragon eclipse gang sky meteor whale clock jiyun hands galaxy tree raijin war frost magma arrow'.split(' ');
 /* 맵: need번 뽑으면 열리고, a는 거기서만 나온다 */
-export const MAPS=[['temple','검은 신전',0,['bolt','eclipse','clock','hands']],['valley','벚꽃 골짜기',50,['petal','dragon','gang','tree']],['ice','얼음 바다',150,['frost','crystal','whale']],['fire','불의 땅',300,['magma','phoenix','meteor']],['star','하늘 정원',500,['saturn','sky','galaxy']],['war','전쟁터',800,['arrow','swords','raijin','war']]].map(([k,n,need,a],i)=>({k,n,need,a,i}));
-export const MAP=Object.fromEntries(MAPS.map(m=>[m.k,m])),ANY=AU.filter(a=>a.o<100).map(a=>a.k),pool=k=>new Set([...ANY,...(MAP[k]||MAPS[0]).a]);
+export const MAPS=[['temple','검은 신전',0,[]],['valley','벚꽃 골짜기',50,[]],['ice','얼음 바다',150,['frost']],['fire','불의 땅',300,['magma']],['star','하늘 정원',500,[]],['war','전쟁터',800,['arrow']]].map(([k,n,need,a],i)=>({k,n,need,a,i}));
+export const MAP=Object.fromEntries(MAPS.map(m=>[m.k,m])),OWN=new Set(MAPS.flatMap(m=>m.a)),ANY=AU.filter(a=>!a.sec&&!OWN.has(a.k)).map(a=>a.k),pool=k=>new Set([...ANY,...(MAP[k]||MAPS[0]).a]);
 export const sec=k=>k.split('*').some(x=>BY[x].sec),odd=k=>sec(k)?'비밀 한정':'1/'+num(odds(k));
 export const num=n=>n>=1e12?(n/1e12).toFixed(1).replace('.0','')+'조':n>=1e8?(n/1e8).toFixed(n<1e10?1:0).replace('.0','')+'억':n>=1e6?Math.round(n/1e4).toLocaleString()+'만':n.toLocaleString();
 export const tier=o=>o<100?0:o<1000?1:2;
