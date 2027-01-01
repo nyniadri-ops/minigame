@@ -1,5 +1,5 @@
 /* 흔한 오라와 약하던 오라를 새 모델로 다시 만든 것 */
-import*as E from './eng.js?v=20270101185410';import*as A from './act.js?v=20270101185410';import{TIPS}from './tips.js?v=20270101185410';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101185410';
+import*as E from './eng.js?v=20270101185743';import*as A from './act.js?v=20270101185743';import{TIPS}from './tips.js?v=20270101185743';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101185743';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const mist=(n,c,R0,R1,y,z0,zz=0,al=.5,sol=.3)=>parts(n,`float a=s.x*60.+t*.05;float R_=${f(R0)}+${f(R1)}*s.w;p=vec3(sin(a)*R_,.3+${f(y)}*s.z,cos(a)*R_+${f(zz)});z=${f(z0)}*(.7+.8*s.y);an=s.y*6.+t*.05;c=vec4(vec3(${f(...c)})*(.5+s.z),${f(al)});`,'smoke',{solid:sol,ro:16});
 const ring=(K,R0=.94,x='')=>`float rg=smoothstep(.012,.0,abs(r-${f(R0)}))+smoothstep(.007,.0,abs(r-${f(R0-.07)}))+step(abs(r-${f(R0-.035)}),.014)*step(.5,fract(an*9.55))*.7;o=vec3(${K})*rg*.8;${x}gl_FragColor=vec4(o*pw,.55*smoothstep(1.,.5,r)*pw);return;`;
