@@ -6,6 +6,8 @@ export const mixKey=(a,b)=>{a=BY[a.split('*')[0]];b=BY[b.split('*')[0]];return a
 export const odds=k=>k.split('*').reduce((s,x)=>s*BY[x].o,1);
 export const name=k=>{const[a,b]=k.split('*');if(!b)return BY[a].n;return a===b?'거대한 '+BY[a].b:BY[b].a+' '+BY[a].b};
 /* 그림 모음(th.webp) 안에서의 자리. 새 오라는 뒤에 붙인다 */
+/* lgs.webp 안의 이름 그림 순서 (새 것은 뒤에 붙인다) */
+export const LG='dust firefly leaf bubble snow ember petal frost arrow bolt magma candles lantern zodiac saturn crystal phoenix moth swords volcano heart crows dragon scale sun eclipse gang ban sky wolf mask meteor fsword gate whale reaper seraph clock raijin glitch hands koi ghead war kraken ifrit galaxy hole tree ww jiyun'.split(' ');
 export const TH='dust firefly leaf bubble snow ember petal bolt saturn crystal phoenix swords dragon eclipse gang sky meteor whale clock jiyun hands galaxy tree raijin war frost magma arrow reaper seraph kraken ifrit hole candles scale gate ghead lantern moth mask koi heart wolf volcano fsword zodiac sun crows ww ban glitch'.split(' ');
 /* 맵: need번 뽑으면 열리고, a는 거기서만 나온다 */
 export const MAPS=[['temple','검은 신전',0,['candles','scale','gate','ghead']],['valley','벚꽃 골짜기',50,['lantern','moth','mask','koi']],['ice','얼음 바다',150,['frost','heart','wolf','kraken']],['fire','불의 땅',300,['magma','volcano','fsword','ifrit']],['star','하늘 정원',500,['zodiac','sun','seraph','hole']],['war','전쟁터',800,['arrow','crows','reaper','war','ww']]].map(([k,n,need,a],i)=>({k,n,need,a,i}));
