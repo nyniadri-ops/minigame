@@ -1,5 +1,5 @@
 /* 한 편 한 편 따로 찍은 장면들 (3) */
-import*as Q from './fkit.js?v=20270101204227';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
+import*as Q from './fkit.js?v=20270101212347';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
 const box=(w,h,d,c,o={})=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:new T.Color(...c),...o}));return m};
 const F={
 /* 세라핌: 하늘에서 눈이 하나씩 떠진다 */
