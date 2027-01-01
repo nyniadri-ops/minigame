@@ -1,5 +1,5 @@
 /* 한 편마다 따로 찍는 장면들의 공용 도구: 세계, 주인공, 오라, 이름 로고 */
-import*as K from './cut.js?v=20270101144412';import*as Z from './kit.js?v=20270101144412';import*as L from './list.js?v=20270101144412';import{halo}from './extra.js?v=20270101144412';import{dirt,NEB,logoP}from './film_set.js?v=20270101144412';
+import*as K from './cut.js?v=20270101150446';import*as Z from './kit.js?v=20270101150446';import*as L from './list.js?v=20270101150446';import{halo}from './extra.js?v=20270101150446';import{dirt,NEB,logoP,CF}from './film_set.js?v=20270101150446';
 export{K,Z,L,NEB,dirt};export const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,A}=K;export const po=()=>innerHeight>innerWidth,v3=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k)),eio=k=>{k=cl(k);return k*k*(3-2*k)};
 export const word=K.word;
 /* c: 하늘과 바닥 설정. shots(x) → [[길이, {on, up(k,l,dt)}], …] */
@@ -27,3 +27,15 @@ export async function film(o,key,c,shots){const{ch='a1',q=1}=o,P=X.PAL[key],mx=M
  const SH=await shots(x),D=SH.map(s=>s[0]),f=Z.run(w,SH.map(([,s])=>({on(){R.fin.bk.value=0;R.fin.fl.value=0;s.on&&s.on()},up:(k,l,dt)=>s.up(k,l,dt)})),D,'d/f_'+key+'.mp3');x.A=f.A;if(x.hits)for(const[t,a,b,n]of x.hits(f.A))f.hit(t,a,b,n);const off=f.off.bind(f);f.off=()=>{au.off();off()};return f}
 /* 세로 글 */
 export const line=async(x,t,f='song',o={})=>{const W=await word(t,{vert:1,gap:.93,f,col:x.n1.map(v=>v*.9+1.1)});x.w.S.add(W);W.visible=false;const n=t.replace(/ /g,'').length;return{W,show(l,p,s=.72,t0=.3,d=1.6){W.visible=l>t0;W.position.set(...p);W.scale.setScalar(s);W.quaternion.copy(x.w.cam.quaternion);W.write(cl((l-t0)/d)*n)},off(){W.visible=false}}};
+
+/* 한 장면: {on, c 카메라[자리0,보는곳0,자리1,보는곳1,화각0,화각1,기울기0,기울기1], e 빠르기, f 초점[거리,흐림], h 주인공, a 오라, u 그밖} */
+const EZ={lin:k=>k,eio,eo,ei:k=>k*k*k,ei2:k=>k*k};
+export const sc=(x,d,o)=>[d,{on(){const v=x.vis;x.only(o.only??null);x.w.shk=o.shk||.35;o.on&&o.on()},up(k,l,dt){const e=(EZ[o.e]||(y=>y))(k);x.st(dt,o.h?{...(typeof o.h==='function'?o.h(k,l,dt):o.h)}:{v_:0});x.a(dt,o.a===0?{v:0}:typeof o.a==='function'?o.a(k,l,dt):o.a||{});if(o.c){const c=typeof o.c==='function'?o.c(k,l):o.c;if(c.length===3||typeof c[2]==='number')x.look(c[0],c[1],c[2],c[3]||0);else x.cut(e,c[0],c[1],c[2],c[3],c[4]||50,c[5]??c[4]??50,c[6]||0,c[7]??c[6]??0)}const f=typeof o.f==='function'?o.f(k,l):o.f||[14,.6];x.f(f[0],f[1]);o.u&&o.u(k,l,dt)}}];
+export const blink=(x,l,a)=>x.bk(a.some(([p,q])=>l>=p&&l<q)?1:0);
+/* 씻기듯 흐르는 비나 눈: v 멈춤 정도 0~1 */
+export const rain=(x,n,col,o={})=>{const m=X.parts(n,`float l=fract(s.y+rt*(.9+.4*s.z)*${(o.sp||1).toFixed(2)});p=vec3((s.x-.5)*${(o.w||34).toFixed(1)}+l*${(o.dx||0).toFixed(2)},${(o.h||16).toFixed(1)}*(1.-l),(s.w-.5)*${(o.w||34).toFixed(1)});dir=vec3(${(-(o.dx||0)/(o.h||16)).toFixed(3)},1.,0.);asp=mix(1.5,${(o.asp||13).toFixed(1)},rv);z=mix(${(o.z1||.03).toFixed(3)},${(o.z||.012).toFixed(3)},rv)*(.6+s.z);c=vec4(vec3(${col.map(v=>v.toFixed(2)).join()}),.85);`,o.sh||'streak',{uh:'uniform float rt,rv;',u:{rt:{value:0},rv:{value:1}},solid:o.solid||0});x.add(m);const u=m.material.uniforms;return{m,go(dt,v=1){u.rt.value+=dt*v;u.rv.value=v}}};
+/* 떠다니는 알갱이 */
+export const motes=(x,n,mv,sh,o)=>x.add(X.parts(n,mv,sh,o));
+/* 다른 모델 하나 세우기 */
+export const prop=async(x,name,R1,o={})=>{const M=await A.mdl(name,K.VER),m=X.solid(M,1,'z=1.;',R1||{m:x.P,a:[.2,.2,.2],w:[1,1,1]},o);x.w.S.add(m);return m};
+export const cfg=k=>CF[k];
