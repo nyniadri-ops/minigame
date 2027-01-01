@@ -1,5 +1,5 @@
 /* 진짜 짐승: 뼈대와 걸음은 Quaternius의 늑대(CC0), 살갗은 매끈하게 다듬고 털은 한 올씩 심는다 */
-import*as K from './cut.js?v=20270101182002';import{GLTFLoader}from './GLTFLoader.js';const{T,V,PI,S,C,mix,cl,sm,U,VER}=K;const NOI=K.E.NOI;
+import*as K from './cut.js?v=20270101183758';import{GLTFLoader}from './GLTFLoader.js';const{T,V,PI,S,C,mix,cl,sm,U,VER}=K;const NOI=K.E.NOI;
 let RAW=null;const raw=()=>RAW||(RAW=new GLTFLoader().loadAsync('d/wolf.glb'+VER));
 /* 면을 한 번 더 쪼개며 둥글린다 (Loop) */
 function loop(P,W,F){const nV=P.length/3,nB=W.length/nV,E=new Map,key=(a,b)=>a<b?a*65536+b:b*65536+a,ed=[];for(let i=0;i<F.length;i+=3)for(let k=0;k<3;k++){const a=F[i+k],b=F[i+(k+1)%3],c=F[i+(k+2)%3],q=key(a,b);let e=E.get(q);if(!e){e={a,b,o:[],i:nV+ed.length};E.set(q,e);ed.push(e)}e.o.push(c)}

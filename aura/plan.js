@@ -1,10 +1,10 @@
 /* 1시간 진행표: 관리자 기기가 차례를 맞춰 모두에게 보낸다 */
-import*as L from './list.js?v=20270101182002';
+import*as L from './list.js?v=20270101183758';
 /* OX 문제: 게임 안에서 확인할 수 있는 것만 */
 export const QZ=()=>[['J1YXN은 뽑기에서 나온다',0],[`오라는 모두 ${L.AU.length}개다`,1],['황금 치킨의 확률은 777분의 1이다',1],['메갈로돈이 티라노보다 나오기 어렵다',0],[`맵은 모두 ${L.MAPS.length-1}개다`,0],['밴 망치는 어뷰즈 때만 얻을 수 있다',1],['백호가 기계신보다 나오기 어렵다',0],['거미 여왕이 아누비스보다 나오기 어렵다',1],['먼지는 두 번에 한 번 꼴로 나온다',1],['오라 두 개를 하나로 합칠 수 있다',1]];
 /* m: 몇 분, l: 끝나고 남는 동안의 행운, c: 할 일 [이름, 값, 초 또는 'end'] */
 const LB='lobby';export const PLAN=[
-{n:'오픈식',d:'카운트다운, 대문이 열리는 컷신, 한 명씩 소개, 그랜드 오픈 오라',m:5,l:777,c:x=>[['seq',{q:[[0,'cnt']]},12.5],['film','open',33],['intro',{n:x.fn},x.fn.length*2.7+8],['gift',{k:'open',t:'첫날 온 사람 모두에게'},7],['fire',0,4]]},
+{n:'오픈식',d:'카운트다운, 대문이 열리는 컷신, 한 명씩 소개, 그랜드 오픈 오라',m:5,l:777,c:x=>[['seq',{q:[[0,'cnt']]},12.5],['film','open','film'],['intro',{n:x.fn},x.fn.length*2.7+8],['gift',{k:'open',t:'첫날 온 사람 모두에게'},7],['fire',0,4]]},
 {n:'무궁화 꽃이 피었습니다',d:'네가 탈이야. 노래하고, 돌아보고, 속여서 잡아. 3판',m:8,l:300,c:x=>[0,1,2].map(v=>['red',{p:x.f,a:x.a,v},'end'])},
 {n:'도깨비 방망이 피하기',d:'네가 바닥을 눌러 방망이를 떨어뜨려. 3판',m:5,l:300,c:x=>[0,1,2].map(()=>['dodge',{p:x.f,a:x.a},'end'])},
 {n:'도깨비 감투',d:'한 명이 안 보이는 도깨비. 첫 판은 너',m:4,l:300,c:x=>x.turn(3).map(h=>['gam',{p:x.p,h},'end'])},
@@ -22,7 +22,7 @@ export function director(H){let s=null,tm=0;const KEY='sg-plan',sv=()=>{try{s?lo
 const ctx=()=>{const p=H.ids(),me=H.pid(),fr=p.filter(x=>x!==me),N=H.names(),won=new Set,rnd=a=>a[Math.random()*a.length|0],sh=a=>[...a].sort(()=>Math.random()-.5),fs=sh(fr);return{p,me,fr,f:fr.length?fr:[me],a:fr.length?me:'',fn:fr.map(x=>N[x]||'친구'),turn:n=>[me,...Array.from({length:n-1},(_,i)=>fs.length?fs[i%fs.length]:me)],pick:()=>rnd(p),quiz:sh(QZ()),prize:ks=>{const pool=fr.length?fr:[me];return ks.map(k=>{let c=pool.filter(x=>!won.has(x));if(!c.length)c=pool;const id=rnd(c);won.add(id);return{k,id,w:N[id]||'',n:pool.map(x=>N[x]||'')}})}}};
 const go=i=>{if(i>=PLAN.length)return stop();const now=Date.now(),t0=s&&!s.man?s.t0:now-PLAN[i].at*6e4;s={i,t0,auto:s?s.auto:1,ph:'map',t:now,j:-1,q:null};sv();H.send('stop0');s.mv=H.w()!==PLAN[i].w||H.far();H.map(PLAN[i].w);H.on()};
 const jump=i=>{if(s)s.man=1;go(i)};const stop=()=>{s=null;sv();clearInterval(tm);tm=0;H.send('stop');H.on()};
-const tick=()=>{if(!s)return;const now=Date.now(),P=PLAN[s.i],el=(now-s.t)/1e3;if(s.ph==='map'){if(!s.mv?el>1.2:(H.w()===P.w&&el>11||el>25)){s.ph='do';s.q=P.c(ctx());s.j=-1;s.nx=0}}else if(s.ph==='do'){const c=s.q[s.j],e=s.j<0||(c[2]==='end'?(el>6&&!H.G()||el>260):el>c[2]);if(e){if(s.j>=0&&c[2]==='end'&&!s.gp){s.gp=now;return}if(s.gp&&now-s.gp<1800)return;s.gp=0;s.j++;const n=s.q[s.j];if(n){s.t=now;H.send(n[0],n[1])}else{s.ph='rest';const N=PLAN[s.i+1];if(!N)return stop();s.to=Math.max(now+25e3,s.t0+N.at*6e4);H.send('rest',{t:Math.round((s.to-now)/1e3),n:N.n,l:P.l});sv();H.on()}}}else if(s.ph==='rest'){if(now>=s.to&&s.auto){go(s.i+1)}}H.tk&&H.tk()};
+const tick=()=>{if(!s)return;const now=Date.now(),P=PLAN[s.i],el=(now-s.t)/1e3;if(s.ph==='map'){if(!s.mv?el>1.2:(H.w()===P.w&&el>11||el>25)){s.ph='do';s.q=P.c(ctx());s.j=-1;s.nx=0}}else if(s.ph==='do'){const c=s.q[s.j],e=s.j<0||(c[2]==='end'?(el>6&&!H.G()||el>260):c[2]==='film'?(H.film()?(s.fl=now,el>70):el>9&&now-(s.fl||0)>3200):el>c[2]);if(e){if(s.j>=0&&c[2]==='end'&&!s.gp){s.gp=now;return}if(s.gp&&now-s.gp<1800)return;s.gp=0;s.j++;const n=s.q[s.j];if(n){s.t=now;H.send(n[0],n[1])}else{s.ph='rest';const N=PLAN[s.i+1];if(!N)return stop();s.to=Math.max(now+25e3,s.t0+N.at*6e4);H.send('rest',{t:Math.round((s.to-now)/1e3),n:N.n,l:P.l});sv();H.on()}}}else if(s.ph==='rest'){if(now>=s.to&&s.auto){go(s.i+1)}}H.tk&&H.tk()};
 const start=i=>{s=null;go(i||0);if(!tm)tm=setInterval(tick,250)};
 return{start,jump:i=>{if(!s)return start(i);jump(i)},next:()=>s&&(s.i+1<PLAN.length?(s.ph==='rest'?go(s.i+1):jump(s.i+1)):stop()),stop,auto:v=>{if(s){s.auto=v===undefined?(s.auto?0:1):v;sv();H.on()}},get s(){return s},
 /* 새로 고침을 했을 때 이어서 하기 */
