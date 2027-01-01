@@ -1,4 +1,4 @@
-import*as E from './eng.js?v=20270101114100';import*as A from './act.js?v=20270101114100';import*as P from './prop.js?v=20270101114100';const{T}=E,V=T.Vector3,Qn=T.Quaternion;
+import*as E from './eng.js?v=20270101114312';import*as A from './act.js?v=20270101114312';import*as P from './prop.js?v=20270101114312';const{T}=E,V=T.Vector3,Qn=T.Quaternion;
 const cl=(a,b,c)=>a<b?b:a>c?c:a,mix=(a,b,k)=>a+(b-a)*k,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},S=Math.sin,C=Math.cos,PI=Math.PI;
 const v0=new V,v1=new V,v2=new V,v3=new V,v4=new V,q0=new Qn,q1=new Qn,q2=new Qn,e0=new T.Euler,m0=new T.Matrix4,Y=new V(0,1,0);
 /* 두 마디를 목표점에 닿게 굽힌다 (세계 좌표) */
