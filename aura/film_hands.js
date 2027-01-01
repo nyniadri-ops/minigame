@@ -1,5 +1,5 @@
 /* 천 개의 손: 끝없이 떨어지다가, 받쳐 든 손바닥 위에 선다 */
-import*as K from './cut.js?v=20270101121719';import*as Z from './kit.js?v=20270101121719';import{halo}from './extra.js?v=20270101121719';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,A}=K;
+import*as K from './cut.js?v=20270101122942';import*as Z from './kit.js?v=20270101122942';import{halo}from './extra.js?v=20270101122942';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,A}=K;
 export const DUR=[2.8,1.9,1.5,1.6,2.1,3.4,2.5,1.7];
 const SKY=`uniform float li;vec3 SKY(vec3 d){float y=d.y;vec3 c=mix(vec3(.022,.011,.006),vec3(.006,.003,.004),smoothstep(-.2,.7,y));float n=fb(d.xy*3.+d.z*2.+tm*.02);c+=vec3(.20,.10,.03)*smoothstep(.5,.9,n)*.25;c+=vec3(.62,.27,.07)*li*exp(-dot(d.xy-vec2(0.,.16),d.xy-vec2(0.,.16))*4.)*step(d.z,0.);return c;}`;
 const GOLD=`float n=fb(lp.xy*9.+lp.z*7.),n2=fb(lp.xy*34.+lp.z*20.);vec3 a=mix(vec3(.30,.135,.030),vec3(.62,.34,.10),n);float df=max(dot(N,key),0.);vec3 H=normalize(key+V);float sp=pow(max(dot(N,H),0.),26.);`;

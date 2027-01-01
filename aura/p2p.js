@@ -14,7 +14,7 @@ const BR=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],
 const relay=(url,sub,on,up)=>{let w,pg=0,dead=0,bf=new Uint8Array(0),ok=0;const go=()=>{if(dead)return;try{w=new WebSocket(url,['mqtt'])}catch(e){return}w.binaryType='arraybuffer';w.onopen=()=>w.send(pk(16,[...ms('MQTT'),4,2,0,60,...ms('sg'+Math.random().toString(36).slice(2,14))]));
  w.onmessage=e=>{const a=new Uint8Array(e.data),c=new Uint8Array(bf.length+a.length);c.set(bf);c.set(a,bf.length);bf=c;for(;;){if(bf.length<2)return;let n=0,i=1,m=1,x;do{if(i>=bf.length)return;x=bf[i++];n+=(x&127)*m;m*=128}while(x&128);if(bf.length<i+n)return;const t=bf[0]>>4,b=bf.slice(i,i+n);bf=bf.slice(i+n);if(t===2)w.send(pk(130,[0,1,...ms(sub),0]));else if(t===9){ok=1;up?.()}else if(t===3){const k=(b[0]<<8|b[1])+2;let d;try{d=JSON.parse(TD.decode(b.slice(k)))}catch(e){continue}on(d)}}};
  w.onclose=()=>{ok=0;bf=new Uint8Array(0);if(!dead)setTimeout(go,4000)};clearInterval(pg);pg=setInterval(()=>{if(w.readyState===1)w.send(new Uint8Array([192,0]))},25000)};go();
- return{pub(t,o){if(!ok||w.readyState!==1)return;const a=ms(t),d=TE.encode(JSON.stringify(o)),b=new Uint8Array(a.length+d.length);b.set(a);b.set(d,a.length);w.send(pk(48,b))},off(){dead=1;clearInterval(pg);try{w.close()}catch(e){}}}};
+ return{pub(t,o,keep){if(!ok||w.readyState!==1)return;const a=ms(t),d=TE.encode(JSON.stringify(o)),b=new Uint8Array(a.length+d.length);b.set(a);b.set(d,a.length);w.send(pk(keep?49:48,b))},off(){dead=1;clearInterval(pg);try{w.close()}catch(e){}}}};
 const TP='seogang-mini/',mkC=(id,snd,off)=>{const h={},c={peer:id,open:true,slow:1,on(k,f){(h[k]??=[]).push(f)},em(k,...a){(h[k]||[]).forEach(f=>f(...a))},send:snd,close(){if(!c.open)return;c.open=false;off();setTimeout(()=>c.em('close'),0)}};return c};
 let RL=[],RK=new Map;const rlOff=()=>{RL.forEach(r=>r.off());RL=[];RK.clear()};
 /* 방장: 우회로 들어오는 사람 받기 */
@@ -31,7 +31,7 @@ let again=0;const send=all=>{const now=performance.now();if(conn){if(conn.open)t
 const soon=()=>{if(tm)return;tm=setTimeout(()=>{tm=0;last=performance.now();send()},Math.max(0,(conn?.slow?80:33)-(performance.now()-last)))};
 if(old?.g===gm&&old.host&&!IV[2])NET.resume=old.host;
 const room={peers:()=>snap,presence:async o=>{me={...me,...o};for(const k in me)if(me[k]===null)delete me[k];mv++;build();soon()},onPeers:f=>{L.add(f);fire();return()=>L.delete(f)},onConnection:f=>{setTimeout(()=>f(true),0);return()=>{}},connected:()=>true};
-window.claude={...(window.claude||{}),use:async n=>n==='room'?room:null};
+NET.relay=relay;NET.BR=BR;window.claude={...(window.claude||{}),use:async n=>n==='room'?room:null};
 const rid=()=>String(10000+crypto.getRandomValues(new Uint32Array(1))[0]%90000),obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
 function open(){if(peer&&!peer.destroyed){if(peer.disconnected)try{peer.reconnect()}catch(e){}return}if(typeof Peer==='undefined')return set('err','연결 도구를 불러오지 못했어요. 인터넷을 확인하고 새로고침해 주세요.');
  NET.code=NET.resume||rid();set('opening');const p=peer=new Peer(PRE+NET.code);

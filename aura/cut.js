@@ -1,5 +1,5 @@
 /* 컷신: 전혀 다른 세계에서 찍는 짧은 애니메이션. 여기는 공용 도구 */
-import*as E from './eng.js?v=20270101121719';import*as A from './act.js?v=20270101121719';import*as N from './anim.js?v=20270101121719';import*as X from './vfx.js?v=20270101121719';import*as SN from './snd.js?v=20270101121719';
+import*as E from './eng.js?v=20270101122942';import*as A from './act.js?v=20270101122942';import*as N from './anim.js?v=20270101122942';import*as X from './vfx.js?v=20270101122942';import*as SN from './snd.js?v=20270101122942';
 export{E,A,N,X,SN};export const{T,R,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b=0,c=1)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},eo=k=>1-(1-cl(k))**3,ei=k=>cl(k)**3,v3=(a)=>new V(...a),VER=self.VER||'';
 const NOI=E.NOI;
 /* 한 세계가 함께 쓰는 빛과 안개 */
@@ -12,7 +12,7 @@ export class World{constructor(o={}){this.S=new T.Scene;this.cam=new T.Perspecti
  /* 게임 쪽 빛을 잠깐 바꿔 쓴다 */
  use(){U.amb.value.copy(this.amb);U.ambG.value.copy(this.amb).multiplyScalar(.7).lerp(this.u.gnd.value,.15);U.fogC.value.copy(this.u.bg.value);U.fogS.value.setRGB(0,0,0);U.fogD.value=this.u.fd.value;U.eye.value.copy(this.cam.position);U.sunD.value.copy(this.u.key.value);U.sunC.value.copy(this.u.keyC.value);const f=R.fin,p=this.post;f.ex.value=p.ex;f.sat.value=p.sat;f.con.value=p.con;f.vg.value=p.vg;f.bl.value=p.bl;f.gr.value=p.gr||0;R.dof.fo.value=this.fo;R.dof.ap.value=this.ap}
  /* 카메라: 세로 화면에서는 더 넓게 */
- look(p,l,fov=40,roll=0){const c=this.cam;c.aspect=R.W/R.H;c.fov=2*Math.atan(Math.tan(fov*PI/360)*Math.max(1,1.12/c.aspect))*180/PI;let x=p[0],y=p[1],z=p[2];const s=this.sh*this.sh*(this.shk||.35),t=U.t.value;x+=S(t*67)*s;y+=S(t*79+1)*s;z+=S(t*59+2)*s;c.position.set(x,y,z);c.up.set(S(roll),C(roll),0);c.lookAt(l[0]+S(t*.9)*.01,l[1],l[2]);c.updateProjectionMatrix();c.updateMatrixWorld()}
+ look(p,l,fov=40,roll=0){const c=this.cam;c.aspect=R.W/R.H;c.fov=2*Math.atan(Math.tan(fov*PI/360)*Math.max(1,(this.pz||1.12)/c.aspect))*180/PI;let x=p[0],y=p[1],z=p[2];const s=this.sh*this.sh*(this.shk||.35),t=U.t.value;x+=S(t*67)*s;y+=S(t*79+1)*s;z+=S(t*59+2)*s;c.position.set(x,y,z);c.up.set(S(roll),C(roll),0);c.lookAt(l[0]+S(t*.9)*.01,l[1],l[2]);c.updateProjectionMatrix();c.updateMatrixWorld()}
  dolly(k,p0,l0,p1,l1,f0=40,f1=f0,r0=0,r1=r0){const m=(a,b)=>a.map((x,i)=>mix(x,b[i],k));this.look(m(p0,p1),m(l0,l1),mix(f0,f1,k),mix(r0,r1,k))}}
 /* 먹처럼 까맣고 결이 살아 있는 재질 */
 export function ink(w,o={}){const u={...w.u,base:{value:new T.Color(...(o.base||[.012,.011,.012]))},sheen:{value:o.sheen??1},bone:{value:new T.Color(...(o.bone||[.62,.55,.44]))},eyeC:{value:new T.Color(...(o.eye||[6,1.6,.25]))},eo:{value:1},hs:{value:o.hs||1},rimC:{value:new T.Color(...(o.rim||[0,0,0]))},pw:{value:1},fk:{value:o.fk??.30},wv:{value:o.wv??1}};const m=new T.ShaderMaterial({uniforms:u,vertexShader:`#include <common>
