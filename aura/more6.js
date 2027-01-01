@@ -1,5 +1,5 @@
 /* 도깨비 잔치에서만 나오는 오라 일곱 */
-import*as E from './eng.js?v=20270101193636';import*as A from './act.js?v=20270101193636';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101193636';
+import*as E from './eng.js?v=20270101193953';import*as A from './act.js?v=20270101193953';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den}from './vfx.js?v=20270101193953';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const mist=(n,c,R0,R1,y,z0,zz=0,al=.5,sol=.3)=>parts(n,`float a=s.x*60.+t*.05;float R_=${f(R0)}+${f(R1)}*s.w;p=vec3(sin(a)*R_,.3+${f(y)}*s.z,cos(a)*R_+${f(zz)});z=${f(z0)}*(.7+.8*s.y);an=s.y*6.+t*.05;c=vec4(vec3(${f(...c)})*(.5+s.z),${f(al)});`,'smoke',{solid:sol,ro:16});
 const dust=(n,K,R1,y,zz=0,sh='dot')=>parts(n,`float l=fract(s.y+t*(.06+.08*s.z));float a=s.x*90.+l*1.4;float R_=1.5+${f(R1)}*s.w;p=vec3(sin(a)*R_+sin(t*1.1+s.y*30.)*.5,l*${f(y)},cos(a)*R_+${f(zz)});z=.022+.05*s.z*s.z;c=vec4(vec3(${K}),sin(l*3.14)*(.4+.6*sin(t*4.+s.x*99.)));`,sh,{solid:0});
