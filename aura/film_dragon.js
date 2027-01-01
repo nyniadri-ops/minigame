@@ -1,5 +1,5 @@
 /* 청룡: 구름바다 위의 돌기둥, 달, 구름 밑을 헤엄치는 등 */
-import*as K from './cut.js?v=20270101133004';import*as Z from './kit.js?v=20270101133004';import{halo}from './extra.js?v=20270101133004';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,N}=K;
+import*as K from './cut.js?v=20270101140520';import*as Z from './kit.js?v=20270101140520';import{halo}from './extra.js?v=20270101140520';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,N}=K;
 export const DUR=[3.4,2.6,1.9,2.6,2.6,1.9,2.6,1.7];
 const SKY=`uniform float fsh,mr;const vec3 MD=vec3(.18,.30,-.94);vec3 SKY(vec3 d){float y=max(d.y,0.);vec3 c=mix(vec3(.16,.40,.44),vec3(.012,.050,.090),pow(y,.42));vec3 m=normalize(MD);float a=dot(d,m);float an=acos(clamp(a,-1.,1.));float mo=smoothstep(mr+.004,mr,an);vec2 q=vec2(d.x-m.x,d.y-m.y)*14.;float cr=fb(q*1.3+2.)*.5+fb(q*3.1)*.35;c=mix(c,vec3(1.45,1.62,1.45)*(.62+.55*cr),mo);c+=vec3(.55,.85,.75)*exp(-max(an-mr,0.)*9.)*.50*(1.-mo);c+=vec3(.20,.42,.40)*exp(-max(an,0.)*1.9)*.35;c+=stars(d,120.,.965)*.5*(1.-mo)*smoothstep(.1,.5,y);vec2 k=d.xz/(y+.14);float cl0=fb(k*vec2(.7,1.5)+tm*.008),c2=fb(k*vec2(2.,4.)+3.);c=mix(c,vec3(.35,.62,.62)*(.5+.8*exp(-an*1.4)),smoothstep(.50,.82,cl0*.75+c2*.35)*.55*smoothstep(0.,.10,y));c+=vec3(.8,1.3,1.5)*fsh*(.15+.85*smoothstep(.45,.8,cl0));return c;}`;
 /* 구름바다 */

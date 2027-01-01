@@ -1,5 +1,5 @@
 /* 해를 삼킨 불개 */
-import*as K from './cut.js?v=20270101133004';import*as B from './beast.js?v=20270101133004';import{halo}from './extra.js?v=20270101133004';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,SN,A,N}=K;
+import*as K from './cut.js?v=20270101140520';import*as B from './beast.js?v=20270101140520';import{halo}from './extra.js?v=20270101140520';const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,SN,A,N}=K;
 /* 해: 붉은 원판. 금 가고, 꺼지고, 테두리만 탄다 */
 function sun(w){const u={...w.u,ck:{value:0},dk:{value:0},bp:{value:new T.Vector2(.72,.62)},co:{value:0},al:{value:1}};const m=new T.Mesh(new T.PlaneGeometry(6,6),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:u,vertexShader:'varying vec2 q;void main(){q=(uv-.5)*6.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 q;uniform float tm,ck,dk,co,al;uniform vec2 bp;${K.E.NOI}void main(){float r=length(q);vec2 dv=q/max(r,1e-3);float aa=fwidth(r)*1.2;float disc=smoothstep(1.+aa,1.-aa,r);
  float st=fb(vec2(q.x*1.6+fb(q*2.)*.6,q.y*15.)),s2=fb(q*3.2+tm*.03);vec3 c=mix(vec3(1.45,.10,.035),vec3(1.05,.045,.03),smoothstep(-.8,.9,-q.y));c*=.86+.22*st;c=mix(c,vec3(1.9,.30,.10),smoothstep(.62,.80,st*.6+s2*.5)*.35);c*=1.-.25*smoothstep(.8,1.,r);
