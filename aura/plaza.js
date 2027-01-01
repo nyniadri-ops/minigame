@@ -1,5 +1,5 @@
 /* 절벽에 둘러싸인 광장 */
-import*as E from'./eng.js?v=20270101020936';import*as P from'./prop.js?v=20270101020936';const{T,R,U,hAt,nAt}=E,V=T.Vector3;let s_=11;const rnd=()=>{s_=(s_*1664525+1013904223)>>>0;return s_/4294967296},rr=(a,b)=>a+(b-a)*rnd();export const cols=[],lits=[];
+import*as E from './eng.js?v=20270101092302';import*as P from './prop.js?v=20270101092302';const{T,R,U,hAt,nAt}=E,V=T.Vector3;let s_=11;const rnd=()=>{s_=(s_*1664525+1013904223)>>>0;return s_/4294967296},rr=(a,b)=>a+(b-a)*rnd();export const cols=[],lits=[];
 export async function build(v='',prog=()=>{}){await P.detail(v);const put=[],add=(n,x,z,ry=0,s=1,o={})=>put.push({n,x,z,ry:ry*Math.PI/180,s,y:hAt(x,z)+(o.dy||0),...o});
  const ring=(n,a,r,s=1,o={})=>{const q=a*Math.PI/180;add(n,Math.sin(q)*r,Math.cos(q)*r,a+180+(o.t||0),s,o)};
  ring('house',150,29,1.05);ring('house',205,29.5,1.1);ring('hut',178,30.5,1.15);ring('forge',122,28,1.05);ring('house',62,29,1.05);ring('hut',92,29.5,1.1);ring('house',298,29,1.1);ring('hut',268,29.5,1.1);ring('house',235,28.8,1);ring('stall',325,23,1.1);ring('stall',38,23,1.1);ring('well',250,20,1.1);ring('gate',0,33.5,1.35,{dy:-.2});ring('crates',106,24.5,1.1);ring('crates',222,24,1.1);

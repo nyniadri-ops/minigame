@@ -1,8 +1,8 @@
 /* 오라: 겹겹이 쌓는 효과. 움직임은 거의 다 그래픽카드가 계산한다 */
-import*as E from'./eng.js?v=20270101020936';import*as A from'./act.js?v=20270101020936';import*as P from'./prop.js?v=20270101020936';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+import*as E from './eng.js?v=20270101092302';import*as A from './act.js?v=20270101092302';import*as P from './prop.js?v=20270101092302';const{T,U,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos;const mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const NO=E.NOI+'float rd(float n){return fract(sin(n*127.1)*43758.5453);}vec3 rd3(float n){return vec3(rd(n),rd(n+17.3),rd(n+41.7));}mat2 rt2(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}';
 const base=(o,u)=>({transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{tm:U.t,pw:{value:1},cR:{value:new V},cU:{value:new V},...u},...o});
-export const cam={R:new V,U:new V,F:new V};export function camUp(){const m=R.cam.matrixWorld.elements;cam.R.set(m[0],m[1],m[2]);cam.U.set(m[4],m[5],m[6]);cam.F.set(-m[8],-m[9],-m[10])}
+export const cam={R:new V,U:new V,F:new V};export function camUp(c=R.cam){const m=c.matrixWorld.elements;cam.R.set(m[0],m[1],m[2]);cam.U.set(m[4],m[5],m[6]);cam.F.set(-m[8],-m[9],-m[10])}
 const M4=(m)=>{m.onBeforeRender=()=>{const u=m.material.uniforms;if(u.cR)u.cR.value.copy(cam.R);if(u.cU)u.cU.value.copy(cam.U)};m.frustumCulled=false;return m};
 const quad=new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]);
 /* 알갱이 n개. mv: 자리 계산(p,s,c,a,sq). fs: 모양 */
@@ -80,7 +80,7 @@ async eclipse({m:c}){const g=new T.Group,K=f(...c);const ec=sheet(1,1,`vec3 b=ve
  g.add(sheet(64,10,`float a=u*6.28318;float r=1.15+.25*sin(a*3.+t)+v*.9;p=vec3(sin(a)*r,v*4.6,cos(a)*r);`,`float n=fb(vec2(u*16.,v*2.4-tm*1.5)),n2=fb(vec2(u*34.+9.,v*5.-tm*2.6));float m=n*.75+n2*.35-v*.75;float b=smoothstep(.16,.24,m),e=smoothstep(.24,.17,m)*b;o=mix(vec3(.02,.008,.02),vec3(${K})*1.15,e);a=b*.92;gl_FragColor=vec4(o*a*pw,a*pw*(1.-e*.5));return;`,{ro:17}));
  const bx=new T.TetrahedronGeometry(1,0);g.add(many(bx.index?bx:tri(bx),64,`float a=s.x*6.28318*3.+t*(.25+.3*s.y);float r=3.+4.6*s.z;p=vec3(sin(a)*r,1.+9.5*s.w+sin(t+s.y*9.)*.4,cos(a)*r);z=.10+.42*s.y*s.y;ro=ax(s.yzw-.5,t*(.5+s.y)+s.x*40.);`,`al=vec3(.02,.012,.02);e=vec3(${K})*fr*1.6;`));
  g.add(floor(6.8,`float n=fb(d*4.5),l=smoothstep(.035,.0,abs(n-.5))*smoothstep(1.,.35,r);float k0=smoothstep(.95,.2,r);float rg=smoothstep(.02,.0,abs(r-.86))+smoothstep(.012,.0,abs(r-.80));o=vec3(${K})*(l*(1.1+.7*sin(tm*3.-r*9.))+rg);gl_FragColor=vec4(o*pw,(k0*.80)*pw);return;`));
- g.add(parts(260,`float l=fract(s.y+t*(.14+.12*s.z));float a=s.x*62.83+t*.6;float r=mix(6.5,.8,l*l);p=vec3(sin(a)*r,.2+l*l*6.8+s.w*1.2,cos(a)*r);z=.06+.10*s.w;c=vec4(${K},sin(l*3.1416));`,'px'));
+ g.add(parts(150,`float l=fract(s.y+t*(.14+.12*s.z));float a=s.x*62.83+t*.6;float r=mix(7.5,2.6,l*l);p=vec3(sin(a)*r,.2+l*l*6.8+s.w*1.2,cos(a)*r);z=.03+.055*s.w;c=vec4(${K},sin(l*3.1416));`,'px'));
  return{g,h:13,up(){}}},
 async swords({m:c}){const g=new T.Group,K=f(...c);const G=(await P.load('sword3',self.VER||'')).G,G2=(await P.load('sword4',self.VER||'')).G;const FX=`float b=smoothstep(.25,.5,lp.y);al=mix(al,vec3(.10,.09,.12),b*.6);e=vec3(${K})*(fr*.9+b*pow(.5+.5*sin(lp.y*5.-tm*4.+k*20.),8.)*.9);`;
  g.add(many(G2,1,`z=9.2;ro=ax(vec3(1.,0.,0.),3.14159-.16)*ax(vec3(0.,1.,0.),.35);p=vec3(-.6,12.6+sin(t*.8)*.12,-3.4);`,FX.replace('.9);','1.6);')));
@@ -107,6 +107,7 @@ async sky({m:c}){const g=new T.Group,K=f(...c);const VO=`vec3 vo(vec2 x){vec2 n=
  return{g,h:17,up(){}}}
 };
 function tri(g){const n=g.attributes.position.count;g.setIndex([...Array(n).keys()]);return g}
+{const e0=L.eclipse;L.eclipse=async c=>(await import('./film_dog.js?v=20270101092302')).aura(c,e0)}
 /* 뽑는 순간: 빛기둥, 퍼지는 고리, 솟는 조각, 모여드는 빛. 색은 uniform이라 새로 만들지 않는다 */
 const KU='uniform vec3 kC;uniform float kT;';const ku=()=>({kC:{value:new V(1,1,1)},kT:{value:0}});
 export function pop(){const g=new T.Group,u=ku(),o={uh:KU,u};
@@ -117,7 +118,7 @@ export function pop(){const g=new T.Group,u=ku(),o={uh:KU,u};
  const inn=parts(170,`float l=fract(s.y+t*(.7+.6*s.z));float a=s.x*90.+l*2.4;float b=(s.w-.3)*2.2;float r=11.*pow(1.-l,1.6)+.5;p=vec3(sin(a)*cos(b)*r,1.1+abs(sin(b))*r*.8,cos(a)*cos(b)*r);dir=vec3(sin(a)*cos(b),abs(sin(b))*.8,cos(a)*cos(b));asp=7.;z=.055+.05*s.z;c=vec4(mix(kC,vec3(3.),l*.6),sin(l*3.1416));`,'streak',o);
  const orb=parts(1,`p=vec3(0.,1.2,0.);z=3.+sin(t*30.)*.2;c=vec4(kC,1.);`,'dot',o);
  g.add(beam,wave,flo,sp,inn,orb);g.visible=false;let st=null;const P=(m,v)=>{m.material.uniforms.pw.value=v;m.visible=v>.004};
- return{g,col(c){u.kC.value.set(...c)},/* k:0~1 모으는 세기 */charge(k){g.visible=k>0||!!st;P(inn,k);P(orb,k*k*.9);if(!st)for(const m of[beam,wave,flo,sp])P(m,0)},fire(big=1){st={t:0,b:big};g.visible=true;P(inn,0);P(orb,0)},up(dt){if(!st)return;st.t+=dt;const d=st.b>1?2.6:1.5,k=st.t/d;if(k>=1){st=null;g.visible=false;return}u.kT.value=k;P(beam,(st.t<.08?st.t/.08:Math.pow(1-k,1.6))*(st.b>1?1.5:.8));const w=st.b>1?(1.2+2.4*Math.pow(1-k,3)):.55;beam.scale.set(w,1,w);P(wave,1);wave.scale.setScalar(st.b>1?1:.45);P(flo,1);flo.scale.setScalar(st.b>1?1:.4);P(sp,1);sp.scale.setScalar(st.b>1?1:.5)},get on(){return!!st}}}
+ return{g,col(c){u.kC.value.set(...c)},/* k:0~1 모으는 세기 */charge(k){g.visible=k>0||!!st;P(inn,k);P(orb,k*k*.9);if(!st)for(const m of[beam,wave,flo,sp])P(m,0)},fire(big=1){st={t:0,b:big};g.visible=true;P(inn,0);P(orb,0)},up(dt){if(!st)return;st.t+=dt;const d=st.b>1?2.6:1.5,k=st.t/d;if(k>=1){st=null;g.visible=false;return}u.kT.value=k;P(beam,(st.t<.08?st.t/.08:Math.pow(1-k,1.6))*(st.b>1?1.5:st.b<1?.16:.8));const w=st.b>1?(1.2+2.4*Math.pow(1-k,3)):.55;beam.scale.set(w,1,w);P(wave,1);wave.scale.setScalar(st.b>1?1:.45);P(flo,1);flo.scale.setScalar(st.b>1?1:.4);P(sp,1);sp.scale.setScalar(st.b>1?1:.5)},get on(){return!!st}}}
 /* 'dragon' 하나, 또는 'dragon*eclipse' 두 개를 섞은 것: 서로의 색을 바꿔 입는다. 같은 것끼리는 훨씬 커진다 */
 export async function aura(key){const[k,k2]=key.split('*');const G=new T.Group,U_=[];const put=async(x,c,s=1)=>{const l=await L[x](ramp(c));l.g.scale.setScalar(s);G.add(l.g);U_.push(l);return l.h*s};let h;if(!k2)h=await put(k,PAL[k]);else if(k===k2)h=await put(k,PAL[k],1.7);else{h=await put(k,PAL[k2]);h=Math.max(h,await put(k2,PAL[k]))}const ms=[];G.traverse(o=>{if(o.isMesh)ms.push(o)});ms.forEach(o=>{o.castShadow=false});
  return{g:G,key,h,ms,pw(v){for(const o of ms)if(o.material.uniforms?.pw)o.material.uniforms.pw.value=v},lod(q){if(q===this.q)return;this.q=q;for(const o of ms){const n=o.geometry.instanceCount;if(o.geometry.isInstancedBufferGeometry&&n>30){o.n0??=n;o.geometry.instanceCount=q?Math.ceil(o.n0*.35):o.n0}}},up(dt,t){for(const l of U_)l.up(dt,t)},off(){G.removeFromParent();for(const o of ms){o.material.dispose();if(!o.isSkinnedMesh)o.geometry.dispose()}}}}
