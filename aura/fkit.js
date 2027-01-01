@@ -1,5 +1,5 @@
 /* 한 편마다 따로 찍는 장면들의 공용 도구: 세계, 주인공, 오라, 이름 로고 */
-import*as K from './cut.js?v=20270101151902';import*as Z from './kit.js?v=20270101151902';import*as L from './list.js?v=20270101151902';import{halo}from './extra.js?v=20270101151902';import{dirt,NEB,logoP,CF}from './film_set.js?v=20270101151902';
+import*as K from './cut.js?v=20270101152130';import*as Z from './kit.js?v=20270101152130';import*as L from './list.js?v=20270101152130';import{halo}from './extra.js?v=20270101152130';import{dirt,NEB,logoP,CF}from './film_set.js?v=20270101152130';
 export{K,Z,L,NEB,dirt};export const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,A}=K;export const po=()=>innerHeight>innerWidth,v3=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k)),eio=k=>{k=cl(k);return k*k*(3-2*k)};
 export const word=K.word;
 /* c: 하늘과 바닥 설정. shots(x) → [[길이, {on, up(k,l,dt)}], …] */

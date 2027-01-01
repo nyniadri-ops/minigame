@@ -1,5 +1,5 @@
 /* 어드민 어뷰즈: 관리자가 부르면 방에 있는 모두의 화면에서 벌어지는 일들 */
-import*as E from './eng.js?v=20270101151902';import*as A from './act.js?v=20270101151902';import*as X from './vfx.js?v=20270101151902';import*as L from './list.js?v=20270101151902';import*as SN from './snd.js?v=20270101151902';
+import*as E from './eng.js?v=20270101152130';import*as A from './act.js?v=20270101152130';import*as X from './vfx.js?v=20270101152130';import*as L from './list.js?v=20270101152130';import*as SN from './snd.js?v=20270101152130';
 const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 /* b: 몸 크기, ab: 오라 크기, gr: 중력 */
 export const st={b:1,ab:1,gr:1,tb:1,ug:0,til:0};let H={},fx=[],q=[],on=0,lit=0;
