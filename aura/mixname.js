@@ -1,5 +1,5 @@
 /* 합체 오라 이름 로고: 앞말은 둘째 오라 재질, 뒷말은 첫째 오라 재질 */
-import*as L from './list.js?v=20270101160646';import M from './lgm.js?v=20270101160646';
+import*as L from './list.js?v=20270101175150';import M from './lgm.js?v=20270101175150';
 const V=self.VER||'',IM={},CV={},UR={},img=n=>IM[n]||(IM[n]=new Promise((r,j)=>{const i=new Image;i.decoding='async';i.onload=()=>r(i);i.onerror=()=>{delete IM[n];j(n)};i.src='lg/'+n+'.webp'+V}));
 export const W=720,H=440;
 /* 글자 알맹이를 w×h 칸에 맞춰 그리고, 그린 높이를 돌려준다 */
