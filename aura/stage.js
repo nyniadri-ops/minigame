@@ -1,5 +1,5 @@
 /* 무대: 검은 물, 부서진 기둥, 날개 달린 석상, 하늘에 떠 있는 돌 고리. 입은 오라의 색이 세상의 색이 된다 */
-import*as E from './eng.js?v=20270101120844';import*as A from './act.js?v=20270101120844';import*as X from './vfx.js?v=20270101120844';const{T,R,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,cl=(a,b,c)=>a<b?b:a>c?c:a,mix=(a,b,k)=>a+(b-a)*k;
+import*as E from './eng.js?v=20270101121143';import*as A from './act.js?v=20270101121143';import*as X from './vfx.js?v=20270101121143';const{T,R,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,cl=(a,b,c)=>a<b?b:a>c?c:a,mix=(a,b,k)=>a+(b-a)*k;
 export const cols=[],glow=[],hAt=(x,z)=>0;let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},rr=(a,b)=>a+(b-a)*rnd();
 /* ac: 지금 세상의 색, gp/gc: 오라 불빛 셋 */
 export const SU={tm:U.t,eye:U.eye,ac:{value:new T.Color(.55,.62,.80)},am:{value:.4},gp:{value:[0,1,2].map(()=>new T.Vector4(0,3,0,0))},gc:{value:[0,1,2].map(()=>new T.Color(0,0,0))},rk:{value:0},mir:{value:null},mvp:{value:new T.Matrix4},mk:{value:1},rp:{value:[...Array(6)].map(()=>new T.Vector4(0,0,-99,0))},px:{value:new T.Vector2(1,1)},far:{value:1}};
