@@ -1,5 +1,5 @@
 /* 컷신: 전혀 다른 세계에서 찍는 짧은 애니메이션. 여기는 공용 도구 */
-import*as E from './eng.js?v=20270101142710';import*as A from './act.js?v=20270101142710';import*as N from './anim.js?v=20270101142710';import*as X from './vfx.js?v=20270101142710';import*as SN from './snd.js?v=20270101142710';
+import*as E from './eng.js?v=20270101143232';import*as A from './act.js?v=20270101143232';import*as N from './anim.js?v=20270101143232';import*as X from './vfx.js?v=20270101143232';import*as SN from './snd.js?v=20270101143232';
 export{E,A,N,X,SN};export const{T,R,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b=0,c=1)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},eo=k=>1-(1-cl(k))**3,ei=k=>cl(k)**3,v3=(a)=>new V(...a),VER=self.VER||'';
 const NOI=E.NOI;
 /* 한 세계가 함께 쓰는 빛과 안개 */
@@ -10,7 +10,7 @@ export class World{constructor(o={}){this.S=new T.Scene;this.cam=new T.Perspecti
  light(dir,col,k,at=[0,0,0]){const d=v3(dir).normalize();this.u.key.value.copy(d);this.sun.target.position.set(...at);this.sun.position.copy(d).multiplyScalar(90).add(this.sun.target.position);this.sun.color.setRGB(...col,T.LinearSRGBColorSpace);this.sun.intensity=k;this.u.keyC.value.setRGB(...col.map(x=>x*k*.33),T.LinearSRGBColorSpace)}
  tone(bg,top,gnd,fd,amb){const s=(c,a)=>c.setRGB(...a,T.LinearSRGBColorSpace);s(this.u.bg.value,bg);s(this.u.top.value,top);s(this.u.gnd.value,gnd);this.u.fd.value=fd;s(this.amb,amb)}
  /* 게임 쪽 빛을 잠깐 바꿔 쓴다 */
- use(){U.amb.value.copy(this.amb);U.ambG.value.copy(this.amb).multiplyScalar(.7).lerp(this.u.gnd.value,.15);U.fogC.value.copy(this.u.bg.value);U.fogS.value.setRGB(0,0,0);U.fogD.value=this.u.fd.value;U.eye.value.copy(this.cam.position);U.sunD.value.copy(this.u.key.value);U.sunC.value.copy(this.u.keyC.value);const f=R.fin,p=this.post;f.ex.value=p.ex;f.sat.value=p.sat;f.con.value=p.con;f.vg.value=p.vg;f.bl.value=p.bl;f.gr.value=p.gr||0;R.dof.fo.value=this.fo;R.dof.ap.value=this.ap}
+ use(){X.NFU.value=0;U.amb.value.copy(this.amb);U.ambG.value.copy(this.amb).multiplyScalar(.7).lerp(this.u.gnd.value,.15);U.fogC.value.copy(this.u.bg.value);U.fogS.value.setRGB(0,0,0);U.fogD.value=this.u.fd.value;U.eye.value.copy(this.cam.position);U.sunD.value.copy(this.u.key.value);U.sunC.value.copy(this.u.keyC.value);const f=R.fin,p=this.post;f.ex.value=p.ex;f.sat.value=p.sat;f.con.value=p.con;f.vg.value=p.vg;f.bl.value=p.bl;f.gr.value=p.gr||0;R.dof.fo.value=this.fo;R.dof.ap.value=this.ap}
  /* 카메라: 세로 화면에서는 더 넓게 */
  look(p,l,fov=40,roll=0){const c=this.cam;c.aspect=R.W/R.H;c.fov=2*Math.atan(Math.tan(fov*PI/360)*Math.max(1,(this.pz||1.12)/c.aspect))*180/PI;let x=p[0],y=p[1],z=p[2];const s=this.sh*this.sh*(this.shk||.35),t=U.t.value;x+=S(t*67)*s;y+=S(t*79+1)*s;z+=S(t*59+2)*s;c.position.set(x,y,z);c.up.set(S(roll),C(roll),0);c.lookAt(l[0]+S(t*.9)*.01,l[1],l[2]);c.updateProjectionMatrix();c.updateMatrixWorld()}
  dolly(k,p0,l0,p1,l1,f0=40,f1=f0,r0=0,r1=r0){const m=(a,b)=>a.map((x,i)=>mix(x,b[i],k));this.look(m(p0,p1),m(l0,l1),mix(f0,f1,k),mix(r0,r1,k))}}
@@ -66,7 +66,7 @@ export class Film{constructor(w,shots){this.w=w;this.sh=shots;this.t=0;this.i=-1
  hit(t,a=[1,1,1],b=[0,0,0],n=3){this.fr.push([t,t+n*.055,a,b]);return this}
  up(dt){const w=this.w;if(this.au){const a=this.au.now();if(a>=0&&a<this.T+1)dt=cl(a-this.t,0,.12)}this.t+=dt;const t=this.t;let a=0,i=0;while(i<this.sh.length-1&&t>=a+this.sh[i].d)a+=this.sh[i++].d;const s=this.sh[i];if(i!==this.i){for(let j=this.i+1;j<=i;j++)this.sh[j].on&&this.sh[j].on();this.i=i}this.cue=this.cue.filter(([c,f])=>{if(t>=c){if(t-c<.25)f();else if(f.must)f();return false}return true});w.sh=Math.max(0,w.sh-dt*1.9);const l=t-a;s.up(cl(l/s.d),l,dt);for(const f of w.up_)f(dt);const f=R.fin;f.imp.value=0;for(const[x,y,A_,B_]of this.fr)if(t>=x&&t<y){const k=Math.floor((t-x)/.055);f.imp.value=k%2?2:1;f.iA.value.setRGB(...A_);f.iB.value.setRGB(...B_)}w.use();if(t>=this.T)this.done=true}
  draw(){X.camUp(this.w.cam);E.draw(this.w.S,this.w.cam)}
- off(){if(this.au)this.au.stop();const f=R.fin;for(const k of['imp','spd','bk','fl','gr'])f[k].value=0;R.dof.ap.value=0;this.w.S.traverse(o=>{if(o.geometry&&o.userData.own)o.geometry.dispose();if(o.material&&!o.isSkinnedMesh)o.material.dispose()})}}
+ off(){X.NFU.value=1;if(this.au)this.au.stop();const f=R.fin;for(const k of['imp','spd','bk','fl','gr'])f[k].value=0;R.dof.ap.value=0;this.w.S.traverse(o=>{if(o.geometry&&o.userData.own)o.geometry.dispose();if(o.material&&!o.isSkinnedMesh)o.material.dispose()})}}
 /* 주인공: 내가 고른 캐릭터 */
 export async function hero(w,name){const m=new N.Man(await A.mdl(name,VER));w.S.add(m.g);return m}
 /* 광장에서 쓰는 오라도 같은 재질로 만든다: 광장의 빛을 그대로 물려받는 작은 세계 */
