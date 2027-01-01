@@ -1,5 +1,5 @@
 /* 나중에 더한 오라들: 벼락, 뇌신, 전쟁, J1YXN */
-import*as E from './eng.js?v=20270102015205';import*as A from './act.js?v=20270102015205';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den,box}from './vfx.js?v=20270102015205';
+import*as E from './eng.js?v=20270102020129';import*as A from './act.js?v=20270102020129';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den,box}from './vfx.js?v=20270102020129';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const CRK=`float d1=9.,d2=9.;{vec2 w2=d*5.+vec2(vn(d*9.),vn(d*9.+4.))*.7;vec2 g0=floor(w2),f0=fract(w2);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o0=vec2(float(i),float(j));vec2 q0=o0+vec2(hs(g0+o0),hs(g0+o0+7.3))-f0;float l0=dot(q0,q0);if(l0<d1){d2=d1;d1=l0;}else if(l0<d2)d2=l0;}}float cr=smoothstep(.10,.0,sqrt(d2)-sqrt(d1));`;
 /* J1YXN 본인 */

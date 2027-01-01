@@ -1,6 +1,6 @@
 /* 올림포스와 저승 */
-import*as E from './eng.js?v=20270102015205';import*as A from './act.js?v=20270102015205';import*as X from './vfx.js?v=20270102015205';import{SU}from './stage.js?v=20270102015205';
-import{tc,god,dye,tube,sea}from './more10.js?v=20270102015205';
+import*as E from './eng.js?v=20270102020129';import*as A from './act.js?v=20270102020129';import*as X from './vfx.js?v=20270102020129';import{SU}from './stage.js?v=20270102020129';
+import{tc,god,dye,tube,sea}from './more10.js?v=20270102020129';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join();
 const ou={uh:'uniform vec3 ac;uniform float am;',u:{ac:SU.ac,am:SU.am}};
 /* 모델의 진짜 색을 그대로 쓰는 재질 */
