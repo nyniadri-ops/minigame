@@ -1,5 +1,5 @@
 /* 올림포스의 오라들. 대리석과 금, 진짜 재료 색으로 그린다 */
-import*as E from './eng.js?v=20270102020129';import*as A from './act.js?v=20270102020129';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102020129';
+import*as E from './eng.js?v=20270102111019';import*as A from './act.js?v=20270102111019';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102111019';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 export const f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver()))),lo=()=>den()<.8;
 /* 진짜 색으로 그리는 모델 */

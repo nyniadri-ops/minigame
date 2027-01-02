@@ -1,5 +1,5 @@
 /* 제우스: 열두 과업을 넘은 사람에게만 보이는 장면 */
-import*as Q from './fkit.js?v=20270102020129';const{PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0};
+import*as Q from './fkit.js?v=20270102111019';const{PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0};
 const c={bg:[.050,.056,.080],top:[.010,.012,.030],amb:[.17,.18,.23],kd:[-.4,.65,.45],kc:[1.3,1.4,1.8],sky:NEB('vec3(.16,.19,.32)','vec3(.42,.46,.62)','.7'),gr:{a:[.040,.040,.050],b:[.16,.16,.19],glow:[1.4,2.2,4.],crack:.45},fd:.0030,post:{bl:.09,con:1.14}};
 const shots=async x=>{const P=x.parts,rn=Q.rain(x,x.q<1?260:520,[.9,1.05,1.4],{dx:6,w:46}),L1=await Q.line(x,'열두 과업을 모두 넘은 자','song'),L2=await Q.line(x,'누가 하늘을 두드리는가','song'),L3=await Q.line(x,'견뎌 보아라','song'),L4=await Q.line(x,'이제 하늘은 너의 것이다','song');const hx=-12.5,hy=28.9,hz=-4.,ey=25.6,ez=-5.;
  const th=(l,a,v=.8)=>{let f=0;for(const t of a)if(l>=t)f=Math.max(f,v*Math.exp(-(l-t)*9)*(.6+.4*S((l-t)*90)));return f};

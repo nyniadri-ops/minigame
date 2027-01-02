@@ -1,5 +1,5 @@
 /* 한 편 한 편 따로 찍은 장면들 (7): 도깨비 잔치 한정 오라 일곱 */
-import*as Q from './fkit.js?v=20270102020129';import{pick}from './film_pick.js?v=20270102020129';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,NEB}=Q;
+import*as Q from './fkit.js?v=20270102111019';import{pick}from './film_pick.js?v=20270102111019';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,NEB}=Q;
 const B=(bg,top,amb,kd,kc,a,b,o={})=>({bg,top,amb,kd,kc,sky:NEB(a,b,o.ns||'.5'),...o});
 const full=(x,fs,u={})=>{const m=x.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,uniforms:{tm:U.t,as:{value:1},...u},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 u;uniform float tm,as;${Object.keys(u).map(k=>`uniform float ${k};`).join('')}${Z.NOI}void main(){${fs}}`})));m.frustumCulled=false;m.renderOrder=980;m.up=()=>{m.material.uniforms.as.value=x.cam.aspect};return m};
 const F={
