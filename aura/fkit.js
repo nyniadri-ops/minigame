@@ -1,5 +1,5 @@
 /* 한 편마다 따로 찍는 장면들의 공용 도구: 세계, 주인공, 오라, 이름 로고 */
-import*as K from './cut.js?v=20270102211821';import*as Z from './kit.js?v=20270102211821';import*as L from './list.js?v=20270102211821';import{halo}from './extra.js?v=20270102211821';import{dirt,NEB,logoP,CF}from './film_set.js?v=20270102211821';
+import*as K from './cut.js?v=20270102220409';import*as Z from './kit.js?v=20270102220409';import*as L from './list.js?v=20270102220409';import{halo}from './extra.js?v=20270102220409';import{dirt,NEB,logoP,CF}from './film_set.js?v=20270102220409';
 export{K,Z,L,NEB,dirt};export const{T,V,PI,S,C,mix,cl,sm,eo,ei,R,U,X,A}=K;export const po=()=>innerHeight>innerWidth,v3=(a,b,k)=>a.map((x,i)=>mix(x,b[i],k)),eio=k=>{k=cl(k);return k*k*(3-2*k)};
 export const word=K.word;
 /* c: 하늘과 바닥 설정. shots(x) → [[길이, {on, up(k,l,dt)}], …] */
@@ -24,7 +24,7 @@ export async function film(o,key,c,shots){const{ch='a1',q=1}=o,P=X.PAL[key],mx=M
    else if(m==='flick'){const q_=[.0,.06,.14,.17,.30,.34,.52,.55,.60];let i=0;while(i<9&&a>q_[i])i++;on=i%2||a>.6?1:0;f=a<.6?(on?.7:0):.5*Math.exp(-(a-.6)*4);op=on||a>.6?1:.25}
    u.fl.value=f;u.on.value=on;u.op.value=op;cm.updateMatrixWorld();LG.quaternion.copy(cm.quaternion);LG.position.set(0,-h*.5+W*350/720*.5+h*(.055+y)+oy,-d).applyMatrix4(cm.matrixWorld);LG.scale.setScalar(W*s)},
   logoOff(){if(LG)LG.visible=false}};
- const SH=await shots(x),XS=(await import('./film_x.js?v=20270102211821')).default[key];if(XS)SH.splice(SH.length-1,0,...XS(x));const D=SH.map(s=>s[0]),f=Z.run(w,SH.map(([,s])=>({on(){R.fin.bk.value=0;R.fin.fl.value=0;s.on&&s.on()},up:(k,l,dt)=>s.up(k,l,dt)})),D,'d/f_'+key+'.mp3');x.A=f.A;if(x.hits)for(const[t,a,b,n]of x.hits(f.A))f.hit(t,a,b,n);const off=f.off.bind(f);f.off=()=>{au.off();off()};return f}
+ const SH=await shots(x),XS=(await import('./film_x.js?v=20270102220409')).default[key];if(XS)SH.splice(SH.length-1,0,...XS(x));const D=SH.map(s=>s[0]),f=Z.run(w,SH.map(([,s])=>({on(){R.fin.bk.value=0;R.fin.fl.value=0;s.on&&s.on()},up:(k,l,dt)=>s.up(k,l,dt)})),D,'d/f_'+key+'.mp3');x.A=f.A;if(x.hits)for(const[t,a,b,n]of x.hits(f.A))f.hit(t,a,b,n);const off=f.off.bind(f);f.off=()=>{au.off();off()};return f}
 /* 세로 글 */
 export const line=async(x,t,f='song',o={})=>{const W=await word(t,{vert:1,gap:.93,f,col:x.n1.map(v=>v*.9+1.1)});x.w.S.add(W);W.visible=false;const n=t.replace(/ /g,'').length;return{W,show(l,p,s=.72,t0=.3,d=1.6){W.visible=l>t0;W.position.set(...p);W.scale.setScalar(s);W.quaternion.copy(x.w.cam.quaternion);W.write(cl((l-t0)/d)*n)},off(){W.visible=false}}};
 
