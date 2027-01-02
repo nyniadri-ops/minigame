@@ -1,5 +1,5 @@
 /* J1YXN: 용의 비늘, 땅에서 솟은 두 다리, 버클·십자가·토끼, 머리 위를 지나는 고래, 켜지는 고리, 그리고 전부 */
-import*as Q from './fkit.js?v=20270102122427';const{T,V,PI,S,C,mix,cl,sm,eo,ei,U}=Q,eio_=Q.eio;
+import*as Q from './fkit.js?v=20270102122541';const{T,V,PI,S,C,mix,cl,sm,eo,ei,U}=Q,eio_=Q.eio;
 const W_={bg:[.040,.046,.060],top:[.007,.008,.013],amb:[.17,.18,.21],am:2.1,kd:[.3,.7,.6],kc:[1.2,1.25,1.4],sky:`vec3 SKY(vec3 d){vec3 k=mix(bg,top,pow(max(d.y,0.),.4));float n=fb(vec2(atan(d.z,d.x)*2.,d.y*4.)+tm*.01);k+=vec3(.020,.023,.032)*smoothstep(.45,.8,n)*smoothstep(.6,.0,d.y)*2.2;return k+stars(d,140.,.975)*.4;}`,sea:{rip:.008,mir:1.6,deep:[.004,.004,.006]}};
 export const make=o=>Q.film(o,'jiyun',W_,async x=>{const{w,me,parts:P}=x,hd=P.hd.g,tx=await Q.line(x,'이 세계를 같이 만든 사람','song');const M=(a,b,c)=>[a*3.05,b*3.05,-13.5+c*3.05],v=new V,v2=new V,t=()=>U.t.value;
  let vis=[1,1,1,1];const dark=(l,a)=>x.bk(a.some(([p,q])=>l>p&&l<q)?1:0),parts=(...a)=>{vis=a},au=(dt,o={})=>{x.a(dt,{face:0,...o});P.b.g.visible=!!vis[0];P.ring.visible=!!vis[1];P.dr.g.visible=!!vis[2];for(const{w:q}of P.W)q.g.visible=!!vis[3]};
