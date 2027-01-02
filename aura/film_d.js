@@ -1,5 +1,5 @@
 /* 한 편 한 편 따로 찍은 장면들 (4) */
-import*as Q from './fkit.js?v=20270102111019';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
+import*as Q from './fkit.js?v=20270102120204';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
 const F={
 /* 태양: 긴 그림자, 그리고 등 뒤에서 뜨는 해 */
 sun:{c:{...cfg('sun')},d:async x=>{const ln=await Q.line(x,'밤이 사라졌다','gugi'),c0=cfg('sun'),c1=c0.to;const day=(e)=>{x.tone(c0,{...c1,am:3},e);x.w.light([0,mix(.10,.45,e),-.9],[mix(.5,1.7,e),mix(.25,1.15,e),mix(.25,.55,e)],2.2)};x.hits=A=>[[A[3]-.02,[1,.95,.7],[.06,.02,0],2]];return[

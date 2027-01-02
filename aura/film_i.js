@@ -1,5 +1,5 @@
 /* 저승의 장면들. 한 편마다 이야기와 찍는 법이 다르다 */
-import*as Q from './fkit.js?v=20270102111019';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0,pw:1};
+import*as Q from './fkit.js?v=20270102120204';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0,pw:1};
 const arc=(a0,a1,r0,r1,y0,y1,l0,l1,z=-3,fv=60,rl=0)=>(k,l)=>{const e=eio(k),a=mix(a0,a1,e),r=mix(r0,r1,e);return[[S(a)*r,mix(y0,y1,e),z+C(a)*r],[0,mix(l0,l1,e),z],fv,rl*S(k*PI)]};
 const STYX=(o={})=>({bg:[.014,.050,.042],top:[.004,.007,.014],amb:[.10,.16,.15],kd:[-.3,.5,-.7],kc:[.5,1.7,1.2],sky:NEB('vec3(.03,.30,.20)','vec3(.10,.7,.45)','.45'),gr:{a:[.014,.018,.020],b:[.065,.078,.082],glow:[.4,2.6,1.5],crack:.5},...o}),FIRE=(o={})=>({bg:[.085,.030,.016],top:[.012,.007,.010],amb:[.16,.10,.08],kd:[.3,.45,-.7],kc:[2.1,.8,.3],sky:NEB('vec3(.5,.13,.03)','vec3(.95,.34,.07)','.5'),gr:{a:[.028,.020,.017],b:[.115,.082,.066],glow:[3.5,1.,.18],crack:.4},...o});
 const end=(x,d,m,c,o={})=>sc(x,d,{h:{z:1.5,look:-.2,...(o.h||{})},a:{...F0,...(o.a||{})},c,f:o.f||[24,.35],u:(k,l)=>{x.glow(.5,90);x.logo(l,.15,m);o.u&&o.u(k,l);if(k>.9)x.fl(ei((k-.9)/.1))}});

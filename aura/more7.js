@@ -1,5 +1,5 @@
 /* 도깨비 잔치 오라 일곱, 동양풍: 민화와 단청을 직접 그린 그림(orn, gwi, rose, irwol)으로 꾸민다 */
-import*as E from './eng.js?v=20270102111019';import*as A from './act.js?v=20270102111019';import*as N from './anim.js?v=20270102111019';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102111019';
+import*as E from './eng.js?v=20270102120204';import*as A from './act.js?v=20270102120204';import*as N from './anim.js?v=20270102120204';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102120204';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const MOON0=L.moon;const TX={},tx=n=>TX[n]||=E.tex('t/'+n+'.webp'+ver(),0,0).then(t=>({value:t}));
 /* 그림 조각: 0 구름 1 구름 2 구름 3 파도 4 불 5 불 6 파란 불 7 학 8 솔 9 매화가지 10 매화 11 부적 12 태극 13 옥새 14 연꽃 15 금구름 */

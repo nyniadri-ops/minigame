@@ -1,5 +1,5 @@
 /* 올림포스 2: 신들이 진짜 모습으로 나온다. 배경은 그대로 두고 가운데만 바꾼다 */
-import*as E from './eng.js?v=20270102111019';import*as A from './act.js?v=20270102111019';import{L,parts,floor}from './vfx.js?v=20270102111019';import{tc,tcr,mdl,f,lo,hold}from './more10.js?v=20270102111019';import GP from './grips.js?v=20270102111019';
+import*as E from './eng.js?v=20270102120204';import*as A from './act.js?v=20270102120204';import{L,parts,floor}from './vfx.js?v=20270102120204';import{tc,tcr,mdl,f,lo,hold}from './more10.js?v=20270102120204';import GP from './grips.js?v=20270102120204';
 const{T,U}=E,V=T.Vector3,S=Math.sin,C=Math.cos,PI=Math.PI;
 const has=(o,M)=>o.geometry&&M.some(m=>o.geometry.attributes.position===m.G.attributes.position);
 async function strip(g,names){if(!names.length)return[];const M=await mdl(...names),out=[];g.traverse(o=>{if(has(o,M))out.push(o)});out.forEach(o=>o.removeFromParent());return out}
@@ -7,11 +7,14 @@ const own=(M,K,o={})=>tc(M,1,'z=1.;',K,{rim:o.rim??.42,bu:.03,ns:4,tb:1.2,...o})
 /* 손에 쥐어 준다: 길이는 +y */
 const grip=(fg,ob,k,n,sc,sl=0)=>{const q=new T.Group,[p,d]=GP[k][n];q.add(ob);ob.scale.setScalar(sc);ob.position.y=sl;q.position.set(...p);q.quaternion.setFromUnitVectors(new V(0,1,0),new V(...d).normalize());fg.add(q);return q};
 const fire=(x,y,z,c0,c1,h=3.2,n=46,r=.6)=>parts(lo()?n>>1:n,`float l=fract(s.y+t*(.55+.4*s.z));float a=s.x*60.;float r=${f(r)}*s.w*(1.-l*.5);p=vec3(${f(x)}+sin(a)*r,${f(y)}+l*${f(h)},${f(z)}+cos(a)*r);z=(.55+.55*s.w)*(1.-l*.65)*${f(h/3.2)};c=vec4(mix(vec3(${f(...c0)}),vec3(${f(...c1)}),l)*.62,sin(min(1.,l*1.3)*3.14)*.9);`,'flame',{solid:.12,ro:20});
+/* 신 뒤에 서는 후광: 크기, 높이, 깊이, 도는 빠르기 */
+const HA={zeus:[5.2,5.0,-2.8,0.1],hera:[4.4,3.4,-2.0,0],apoll:[5.2,4.0,-2.2,0.16],artem:[4.9,3.6,-2.2,0],ares:[5.1,4.0,-2.5,0.12],athen:[5.1,4.1,-2.4,0.1],hepha:[5.0,4.2,-2.4,0.22],hermes:[5.3,3.5,-1.9,0],demet:[4.8,4.0,-2.2,0.08],posei:[5.1,4.4,-3.0,0.14],hades:[5.2,4.5,-3.0,0.1],krono:[5.0,4.5,-3.0,0],prome:[5.0,4.4,-2.6,0.12],atlas:[4.8,4.4,-3.2,0.1],icaro:[4.6,4.7,-2.6,0.16],janus:[5.0,4.2,0,0],medus:[4.9,3.6,-2.4,0.14],pando:[4.8,4.0,-2.2,0.12],siren:[4.9,2.9,-2.2,0],minot:[4.9,4.2,-2.8,0.07]};
+const halo=async(k,fg,K)=>{const c=HA[k];if(!c)return null;const[M]=await mdl('h_'+k),q=new T.Group,m=own(M,K,{rim:.55,tb:1.35});m.position.y=-1.5;const i=new T.Group;i.add(m);q.add(i);q.scale.setScalar(c[0]);q.position.set(0,c[1],c[2]);fg.add(q);return(dt,t)=>{i.rotation.z=c[3]?t*c[3]:.03*S(t*.5);q.position.y=c[1]+.12*S(t*.8)}};
 /* 서 있는 신: sc 크기, at 자리, bob 흔들림 */
-function swap(k,o){const old=L[k];L[k]=async()=>{const r=await old(),g=r.g;await strip(g,o.del||[]);if(o.cut)[...g.children].forEach(c=>{if(o.cut(c))c.removeFromParent()});const[M]=await mdl('g_'+k),fg=new T.Group,K=o.K||[2.6,2.1,1.2];fg.add(own(M,K,o.mat));const q=new T.Group;q.add(fg);
+function swap(k,o){const old=L[k];L[k]=async()=>{const r=await old(),g=r.g;await strip(g,o.del||[]);if(o.cut)[...g.children].forEach(c=>{if(o.cut(c))c.removeFromParent()});const[M]=await mdl('g_'+k),fg=new T.Group,K=o.K||[2.6,2.1,1.2];fg.add(own(M,K,o.mat));const hl=await halo(k,fg,K);const q=new T.Group;q.add(fg);
   if(o.giant){/* 구름에서 솟은 거인: 원래 몸이 있던 묶음에 넣는다 */const G=g.children.find(c=>c.isGroup&&Math.abs(c.scale.x-o.giant)<.01);G.add(fg);if(o.sc)fg.scale.setScalar(o.sc);if(o.add)await o.add(fg,g,r,G,q)}
   else{fg.scale.setScalar(o.sc||.74);g.add(q);if(o.add)await o.add(fg,g,r,null,q)}
-  const up=r.up;r.up=(dt,t)=>{up&&up(dt,t);if(!o.giant){const a=o.at||[0,0,-4.2];q.position.set(a[0],a[1]+10.55*(o.sc||.74)+(o.bob||0)*S(t*.95),a[2]);q.rotation.set((o.rx||0)+.02*S(t*.7),(o.ry||0)+(o.sw??.10)*S(t*.42),.015*S(t*.6))}o.up&&o.up(dt,t,r,q,fg)};return r}}
+  const up=r.up;r.up=(dt,t)=>{up&&up(dt,t);hl&&hl(dt,t);if(!o.giant){const a=o.at||[0,0,-4.2];q.position.set(a[0],a[1]+10.55*(o.sc||.74)+(o.bob||0)*S(t*.95),a[2]);q.rotation.set((o.rx||0)+.02*S(t*.7),(o.ry||0)+(o.sw??.10)*S(t*.42),.015*S(t*.6))}o.up&&o.up(dt,t,r,q,fg)};return r}}
 const TXT=s=>c=>c.material&&(c.material.vertexShader||'').includes(s),GM=(w,h)=>c=>c.geometry&&c.geometry.parameters&&c.geometry.parameters.widthSegments===w&&c.geometry.parameters.heightSegments===h;
 swap('icaro',{sc:.60,at:[0,.9,-2.1],bob:.35,K:[3.,1.7,.5]});
 swap('hermes',{del:['cadu','sand'],sc:.74,at:[0,1.0,-4.0],bob:.40,async add(fg){const[c]=await mdl('cadu');grip(fg,own(c,[2.9,2.1,.75]),'hermes','cadu',.92,.9)}});
