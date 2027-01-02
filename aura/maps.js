@@ -1,5 +1,5 @@
 /* 맵들: 벚꽃 골짜기, 얼음 바다, 불의 땅, 하늘 정원, 전쟁터 */
-import*as E from './eng.js?v=20270102220409';import*as A from './act.js?v=20270102220409';import*as X from './vfx.js?v=20270102220409';import{SU}from './stage.js?v=20270102220409';import{TIPS}from './tips.js?v=20270102220409';
+import*as E from './eng.js?v=20270102221021';import*as A from './act.js?v=20270102221021';import*as X from './vfx.js?v=20270102221021';import{SU}from './stage.js?v=20270102221021';import{TIPS}from './tips.js?v=20270102221021';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join();
 const ou={uh:'uniform vec3 ac;uniform float am;',u:{ac:SU.ac,am:SU.am}},L3=x=>({r:x,toString:()=>x});
 const VOR=(p,w)=>`float d1=9.,d2=9.;vec2 vi=vec2(0.);{vec2 w2=${p};vec2 g0=floor(w2),f0=fract(w2);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o0=vec2(float(i),float(j));vec2 q0=o0+vec2(hs(g0+o0),hs(g0+o0+7.3))-f0;float l0=dot(q0,q0);if(l0<d1){d2=d1;d1=l0;vi=g0+o0;}else if(l0<d2)d2=l0;}}float ce=sqrt(d2)-sqrt(d1);`;
@@ -83,4 +83,4 @@ async war(c,prog){const{add,inst,rr,stone,lo,v}=c,a0=[.150,.074,.042],a1=[.020,.
  c.Sc.add(X.parts(lo?42:77,`${FP}float l=fract(s.y+t*(.03+.012*s.z));p=f0+vec3(l*l*16.+(s.z-.5)*3.*(.3+l),2.+l*40.,(s.w-.5)*4.*(.3+l));z=2.2+9.*l;an=s.w*6.+t*.05;c=vec4(mix(vec3(.30,.10,.035),vec3(.030,.020,.018),smoothstep(0.,.16,l)),.72*smoothstep(0.,.05,l)*smoothstep(1.,.55,l));`,'smoke',{solid:.9,ro:8}));
  c.Sc.add(X.parts(lo?200:440,`float l=fract(s.y+t*(.03+.05*s.z));float a=s.x*90.+l;float R=3.+36.*s.w;p=vec3(sin(a)*R+l*6.+sin(t*.9+s.y*30.)*.7,mix(17.,0.,l),cos(a)*R);float em=step(.72,s.z);z=.018+.032*s.w;an=t+s.x*9.;c=vec4(mix(vec3(.16,.125,.11),vec3(3.2,1.2,.25),em),min(1.,l*12.)*(em>.5?.4+.6*sin(t*6.+s.x*99.):.8));`,'dot',{solid:.5}));
  const ms=X.parts(lo?16:34,`float a=s.x*200.+t*.008*(s.y-.5);float r=22.+44.*s.z;p=vec3(sin(a)*r,.9+2.4*s.w,cos(a)*r);z=7.+8.*s.w;an=s.y*6.;c=vec4(vec3(.088,.046,.030)+ac*.03*am,.38);`,'smoke',{...ou,solid:0,ro:12});c.Sc.add(ms);prog(1);return{a0,a1,mir:0,tint:.45,amb:[1.25,1.0,.90]}}};
-for(const k of['olymp','under'])BUILD[k]=async(c,p)=>{const m=await import('./maps2.js?v=20270102220409');m.setG(GROUND);return m[k](c,p)};
+for(const k of['olymp','under'])BUILD[k]=async(c,p)=>{const m=await import('./maps2.js?v=20270102221021');m.setG(GROUND);return m[k](c,p)};

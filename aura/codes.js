@@ -1,5 +1,5 @@
 /* 비밀 코드: 관리자가 서명한 쪽지를 공개 중계 서버에 남겨 두고, 코드를 아는 사람만 찾아서 연다 */
-import*as AD from './admin.js?v=20270102220409';const te=new TextEncoder,hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+import*as AD from './admin.js?v=20270102221021';const te=new TextEncoder,hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 export const norm=w=>String(w).normalize('NFC').toLowerCase().replace(/[\s\-_.]/g,'').slice(0,30);
 export async function hash(w){const k=await crypto.subtle.importKey('raw',te.encode(norm(w)),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('seogang-aura-code'),iterations:120000},k,128))}
 /* 게임에 처음부터 들어 있는 코드 */const BUILT={'ea69e67a9c8212e0a8ff361378113b05':'jiyun'};const TP='seogang-mini/code/';
