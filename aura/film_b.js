@@ -1,5 +1,5 @@
 /* 한 편 한 편 따로 찍은 장면들 (2) */
-import*as Q from './fkit.js?v=20270102122541';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
+import*as Q from './fkit.js?v=20270102124128';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,K,Z,A,sc,blink,cfg,NEB}=Q;const t_=()=>U.t.value,v3=Q.v3;
 const F={
 /* 은하수: 물 위에 누워 있으면 별이 한 방울 떨어진다 */
 galaxy:{c:{...cfg('galaxy'),bg:[.032,.032,.085],am:3.,sea:{rip:.010,mir:1.8,deep:[.003,.003,.010]}},d:async x=>{const ln=await Q.line(x,'별이 한 방울 떨어졌다','song'),dr=Q.motes(x,1,`p=dp;z=dz*(1.+.1*sin(t*20.));c=vec4(2.2,2.4,3.6,1.);`,'star',{uh:'uniform vec3 dp;uniform float dz;',u:{dp:{value:new V(0,20,0)},dz:{value:.5}},solid:0}),d2=Q.motes(x,1,`p=dp;z=dz*2.4;c=vec4(.5,.5,1.3,1.);`,'dot',{uh:'uniform vec3 dp;uniform float dz;',u:{dp:dr.material.uniforms.dp,dz:dr.material.uniforms.dz},solid:0}),DP=dr.material.uniforms.dp.value,DZ=dr.material.uniforms.dz;const lie={x:0,y:.25,z:0,ry:0,s:{dead:1}};x.hits=A=>[[A[5]-.02,[.9,.88,1],[.02,.02,.05],2]];return[

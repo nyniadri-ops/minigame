@@ -1,6 +1,6 @@
 /* 저승의 오라들과 제우스 */
-import*as E from './eng.js?v=20270102122541';import*as A from './act.js?v=20270102122541';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102122541';
-import{f,mdl,lo,tc,tcr,agora,rays,sea,wings,tube,god,hold,dye,HAND}from './more10.js?v=20270102122541';
+import*as E from './eng.js?v=20270102124128';import*as A from './act.js?v=20270102124128';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102124128';
+import{f,mdl,lo,tc,tcr,agora,rays,sea,wings,tube,god,hold,dye,HAND}from './more10.js?v=20270102124128';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const DARK={a:[.010,.011,.015],b:[.060,.062,.075]};
 /* 도깨비불 같은 넋 */const souls=(n,K,R=7,H=13)=>parts(n,`float l=fract(s.y+t*(.07+.06*s.z));float a=s.x*50.+l*3.;float r=${f(R*.3)}+${f(R*.7)}*s.w;p=vec3(sin(a)*r+sin(t*1.1+s.x*30.)*.5,.4+${f(H)}*l,cos(a)*r-2.);z=(.45+.5*s.z)*sin(l*3.14);c=vec4(${f(...K)},.75*sin(l*3.14));`,'flame',{solid:.1});
@@ -92,7 +92,7 @@ async krono(){const g=new T.Group,[ZB,KH,SC_,HG,GA,GB,CK]=await mdl('zeus','krnh
  g.add(sea(lo()?30:60,10,-4,[.026,.020,.022],[.18,.14,.13],2.8,.6,1.2));g.add(agora(9.2,K,{n:60,p:12,...DARK,sp:-.04,fs:`{float sc=floor(tm)+smoothstep(0.,.12,fract(tm));for(int i=0;i<2;i++){float a1=i==0?tm*.05:-sc*.10472;vec2 dr=vec2(sin(a1),cos(a1));float al=dot(d,dr),pr=abs(d.x*dr.y-d.y*dr.x);o+=vec3(3.,1.9,.6)*smoothstep(.014,.004,pr)*step(0.,al)*step(al,i==0?.44:.74);}}`}));
  return{g,h:21,up(dt,t){G.g.position.set(0,6.1+.18*S(t*.7),-5.4);G.g.rotation.y=.09*S(t*.33);G.h.rotation.set(.08+.04*S(t*.6),.18*S(t*.37),0);for(const[q,s]of HG2){q.position.set(s*7.6,5.0+.25*S(t*.8+s),-2.9);const w=(t+(s>0?0:4))%12;q.rotation.set(0,s*-.25+t*.15,0);q.children[0].rotation.z=PI*(Math.floor((t+(s>0?0:4))/12)+sm(10.8,12,w))}}}},
 /* 제우스: 무너진 신전 앞에서 벼락을 치켜든 하늘의 왕. 열두 과업의 메달이 둘레를 돈다 */
-async zeus(){const{big,ring,words,fonts}=await import('./more9.js?v=20270102122541');const g=new T.Group,[[ZB,ZH,KR,CM,CB,PD,PX,FT]]=await Promise.all([mdl('zeus','zeush','kera','colm','colb','pedi','phx','fthr'),fonts('song')]),K=[3.3,2.3,.9],B=[1.1,2.0,3.6],P={nm:{value:1},ch:{value:0},gs:{value:1}},Y0=10.2,SC=3.35;
+async zeus(){const{big,ring,words,fonts}=await import('./more9.js?v=20270102124128');const g=new T.Group,[[ZB,ZH,KR,CM,CB,PD,PX,FT]]=await Promise.all([mdl('zeus','zeush','kera','colm','colb','pedi','phx','fthr'),fonts('song')]),K=[3.3,2.3,.9],B=[1.1,2.0,3.6],P={nm:{value:1},ch:{value:0},gs:{value:1}},Y0=10.2,SC=3.35;
  const G=god(ZB,ZH,SC,{rim:[2.3,2.3,2.9],hs:.84,bfs:'{float n=abs(fb(lp.xy*1.6+vec2(0.,-tm*.5))-.5);o+=vec3(.7,1.5,3.4)*smoothstep(.020,.0,n)*(.15+1.8*ch);o+=vec3(.5,.8,1.6)*smoothstep(-.8,-3.4,lp.y)*.35;}',fs:'o+=vec3(1.6,2.6,4.2)*c.a*(.6+1.6*ch);'});
  for(const m of[G.b,G.h.children[0]]){m.material.uniforms.ch=P.ch;m.material.fragmentShader=m.material.fragmentShader.replace('uniform vec3 eye;','uniform vec3 eye;uniform float ch;')}
  const kr=tc(KR,1,'z=1.;',B,{rim:.9,fs:'o=o*.5+mix(vec3(3.4,2.5,1.),vec3(1.9,2.8,4.4),smoothstep(.3,1.,c.b))*(.55+.45*sin(tm*17.+lp.y*5.))*(.5+1.3*ch);'});kr.material.uniforms.ch=P.ch;kr.material.fragmentShader=kr.material.fragmentShader.replace('uniform vec3 eye;','uniform vec3 eye;uniform float ch;');const hd=hold(kr,.92,0);G.g.add(hd);g.add(G.g);P.man=G.g;P.hand=hd;P.head=G.h;

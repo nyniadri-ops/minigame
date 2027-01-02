@@ -1,5 +1,5 @@
 /* 어뷰즈에서 다 같이 하는 놀이: 메테오 피하기, OX 퀴즈, 거인 관리자, 모두 치킨, 보스전, 경품 추첨 */
-import*as E from './eng.js?v=20270102122541';import*as A from './act.js?v=20270102122541';import*as X from './vfx.js?v=20270102122541';import*as L from './list.js?v=20270102122541';import*as SN from './snd.js?v=20270102122541';
+import*as E from './eng.js?v=20270102124128';import*as A from './act.js?v=20270102124128';import*as X from './vfx.js?v=20270102124128';import*as L from './list.js?v=20270102124128';import*as SN from './snd.js?v=20270102124128';
 const{T,R}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(a,b,c)=>a<b?b:a>c?c:a,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},rng=s=>{let a=(s%2147483647)|0||7;return()=>{a=a*48271%2147483647;return(a-1)/2147483646}};
 /* OX 문제: 게임 안에서 확인할 수 있는 것만 */
 export const QZ=()=>[['J1YXN은 뽑기에서 나온다',0],[`오라는 모두 ${L.AU.length}개다`,1],['황금 치킨의 확률은 777분의 1이다',1],['메갈로돈이 티라노보다 나오기 어렵다',0],[`갈 수 있는 맵은 ${L.MAPS.length-1}개다`,0],['밴 망치는 어뷰즈 때만 얻을 수 있다',1],['백호가 기계신보다 나오기 어렵다',0],['거미 여왕이 아누비스보다 나오기 어렵다',1],['먼지는 두 번에 한 번 꼴로 나온다',1],['오라 두 개를 하나로 합칠 수 있다',1]];

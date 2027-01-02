@@ -1,5 +1,5 @@
 /* 올림포스의 장면들. 한 편마다 이야기와 찍는 법이 다르다 */
-import*as Q from './fkit.js?v=20270102122541';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0,pw:1},NF=(i,m)=>!(m.material&&m.material.polygonOffset);
+import*as Q from './fkit.js?v=20270102124128';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,blink,NEB,film}=Q;const F0={face:0,ry:0,pw:1},NF=(i,m)=>!(m.material&&m.material.polygonOffset);
 const arc=(a0,a1,r0,r1,y0,y1,l0,l1,z=-3,fv=60,rl=0)=>(k,l)=>{const e=eio(k),a=mix(a0,a1,e),r=mix(r0,r1,e);return[[S(a)*r,mix(y0,y1,e),z+C(a)*r],[0,mix(l0,l1,e),z],fv,rl*S(k*PI)]};
 const GOLD=(o={})=>({bg:[.42,.22,.10],top:[.05,.10,.24],amb:[.30,.24,.22],kd:[.2,.5,-.8],kc:[2.2,1.3,.6],sky:NEB('vec3(.9,.45,.18)','vec3(1.1,.7,.3)','.45'),gr:{a:[.10,.085,.070],b:[.30,.26,.21],glow:[3.,1.8,.5]},...o}),NITE=(o={})=>({bg:[.030,.040,.085],top:[.006,.008,.026],amb:[.14,.16,.24],kd:[-.4,.6,-.6],kc:[.8,1.,1.7],sky:NEB('vec3(.10,.16,.50)','vec3(.30,.40,.9)','.45'),gr:{a:[.030,.034,.046],b:[.11,.12,.16],glow:[1.2,1.8,3.2]},...o});
 const end=(x,d,m,c,o={})=>sc(x,d,{h:{z:1.5,look:-.2,...(o.h||{})},a:{...F0,...(o.a||{})},c,f:o.f||[24,.35],u:(k,l)=>{x.glow(.5,90);x.logo(l,.15,m);o.u&&o.u(k,l);if(k>.9)x.fl(ei((k-.9)/.1))}});
