@@ -1,5 +1,5 @@
 /* 서강만의 오라: 하늘성 */
-import*as Q from './fkit.js?v=20270102224048';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,NEB,film}=Q;const F0={face:0,ry:0,pw:1};
+import*as Q from './fkit.js?v=20270102225741';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,X,sc,NEB,film}=Q;const F0={face:0,ry:0,pw:1};
 const SKY={bg:[.27,.135,.075],top:[.035,.050,.120],amb:[.20,.155,.135],kd:[-.25,.42,-.75],kc:[2.1,1.25,.62],sky:NEB('vec3(.50,.22,.10)','vec3(1.,.62,.32)','.45'),gr:{a:[.030,.070,.018],b:[.105,.215,.050],glow:[1.5,1.05,.38],crack:0}};
 const arc=(a0,a1,r0,r1,y0,y1,l0,l1,z,fv,rl=0)=>(k,l)=>{const e=eio(k),a=mix(a0,a1,e),r=mix(r0,r1,e);return[[S(a)*r,mix(y0,y1,e),z+C(a)*r],[0,mix(l0,l1,e),z],fv,rl*S(k*PI)]};
 const F={isle:{c:SKY,d:async x=>{const ln=await Q.line(x,'저 위가 내 성이다','song'),P=x.parts;x.hits=A=>[[A[2]+1.35,[1,.85,.6],[.02,.02,.05],2]];return[
