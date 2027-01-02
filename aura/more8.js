@@ -1,5 +1,5 @@
 /* 하늘성: 방패연이 밧줄로 누각과 정자를 띄우고, 갓 쓴 기수들이 가오리연 짐승을 타고 난다 */
-import*as E from './eng.js?v=20270102221021';import*as A from './act.js?v=20270102221021';import{L,parts,sheet,floor,solid,den}from './vfx.js?v=20270102221021';
+import*as E from './eng.js?v=20270102223449';import*as A from './act.js?v=20270102223449';import{L,parts,sheet,floor,solid,den}from './vfx.js?v=20270102223449';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'';
 /* 섬: [x,y,z,크기,도는 정도,모델] */
 export const IS=[[0,14.6,-12.5,1.72,0],[-12.6,9.0,-7.4,1.35,1],[12.9,11.2,-8.2,1.45,1],[-12.2,20.6,-15.5,1.25,1],[12.6,22.2,-16,1.2,1],[-6.4,4.8,-14.5,.95,1],[7.2,5.0,-14,1.0,1]];
