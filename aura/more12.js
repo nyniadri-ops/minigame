@@ -1,5 +1,5 @@
 /* 올림포스 2: 신들이 진짜 모습으로 나온다. 배경은 그대로 두고 가운데만 바꾼다 */
-import*as E from './eng.js?v=20270102124427';import*as A from './act.js?v=20270102124427';import{L,parts,floor}from './vfx.js?v=20270102124427';import{tc,tcr,mdl,f,lo,hold}from './more10.js?v=20270102124427';import GP from './grips.js?v=20270102124427';
+import*as E from './eng.js?v=20270102211821';import*as A from './act.js?v=20270102211821';import{L,parts,floor}from './vfx.js?v=20270102211821';import{tc,tcr,mdl,f,lo,hold}from './more10.js?v=20270102211821';import GP from './grips.js?v=20270102211821';
 const{T,U}=E,V=T.Vector3,S=Math.sin,C=Math.cos,PI=Math.PI;
 const has=(o,M)=>o.geometry&&M.some(m=>o.geometry.attributes.position===m.G.attributes.position);
 async function strip(g,names){if(!names.length)return[];const M=await mdl(...names),out=[];g.traverse(o=>{if(has(o,M))out.push(o)});out.forEach(o=>o.removeFromParent());return out}

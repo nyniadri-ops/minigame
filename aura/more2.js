@@ -1,5 +1,5 @@
 /* 맵마다 사는 거인들 */
-import*as E from './eng.js?v=20270102124427';import*as A from './act.js?v=20270102124427';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den,box}from './vfx.js?v=20270102124427';
+import*as E from './eng.js?v=20270102211821';import*as A from './act.js?v=20270102211821';import{L,parts,sheet,floor,bolts,many,solid,rig,ramp,den,box}from './vfx.js?v=20270102211821';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 export const CRK=`float d1=9.,d2=9.;{vec2 w2=d*5.+vec2(vn(d*9.),vn(d*9.+4.))*.7;vec2 g0=floor(w2),f0=fract(w2);for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 o0=vec2(float(i),float(j));vec2 q0=o0+vec2(hs(g0+o0),hs(g0+o0+7.3))-f0;float l0=dot(q0,q0);if(l0<d1){d2=d1;d1=l0;}else if(l0<d2)d2=l0;}}float cr=smoothstep(.10,.0,sqrt(d2)-sqrt(d1));`;
 /* 몸에 흐르는 불길 무늬 */const LV=k=>`float q1=abs(fb(lp.xy*${k.toFixed(2)}+lp.z*${(k*.8).toFixed(2)})-.5),q2=abs(fb(lp.zx*${(k*1.7).toFixed(2)}-lp.y*${(k*1.1).toFixed(2)}+4.)-.5);float ck=smoothstep(.055,.0,q1)+smoothstep(.030,.0,q2)*.8;`;

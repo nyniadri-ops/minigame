@@ -1,5 +1,5 @@
 /* 천지개벽: 아무것도 없던 곳에 두 커서가 제작자와 부제작자를 데려다 놓는다. 둘의 손이 닿으면 하늘과 땅이 열린다 */
-import*as Q from './fkit.js?v=20270102124427';import{pick}from './film_pick.js?v=20270102124427';import{jyRig}from './more.js?v=20270102124427';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,K,A}=Q;const po=()=>innerHeight>innerWidth;
+import*as Q from './fkit.js?v=20270102211821';import{pick}from './film_pick.js?v=20270102211821';import{jyRig}from './more.js?v=20270102211821';const{T,V,PI,S,C,mix,cl,sm,eo,ei,eio,U,R,K,A}=Q;const po=()=>innerHeight>innerWidth;
 const W_={bg:[.016,.018,.026],top:[.003,.003,.007],amb:[.13,.13,.16],am:2.2,kd:[0,.6,.7],kc:[1.2,1.2,1.3],kk:1.8,sky:`vec3 SKY(vec3 d){vec3 k=mix(bg,top,pow(max(d.y,0.),.4));float n=fb(vec2(atan(d.z,d.x)*2.,d.y*4.)+tm*.01);float s=smoothstep(-.5,.5,d.x);k+=mix(vec3(.11,.045,.012),vec3(.022,.045,.115),s)*smoothstep(.40,.8,n)*smoothstep(.75,.0,d.y)*1.5;return k+stars(d,140.,.972)*.5;}`,sea:{rip:.008,mir:1.6,deep:[.004,.004,.007]}};
 export const make=o=>Q.film({...o,ch:'a7'},'duo',W_,async x=>{const{w,me,parts:P}=x,ON={face:0,ry:0},t=()=>U.t.value;
  /* J1YXN 본인 */const[JY]=await Promise.all([A.mdl('jy',self.VER||'')]),ph=await K.E.tex('t/jy2.webp'+(self.VER||''),1,0),jy=jyRig(JY,ph),JG=new T.Group;JG.add(jy.g);jy.g.scale.setScalar(.285);w.S.add(JG);const J=jy.B;

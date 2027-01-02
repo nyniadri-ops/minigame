@@ -1,5 +1,5 @@
 /* 조선제일신 서강, 그리고 서강과 J1YXN이 만났을 때(천지개벽): 스티커 그림 없이 쇠와 빛과 구름으로만 */
-import*as E from './eng.js?v=20270102124427';import*as A from './act.js?v=20270102124427';import*as N from './anim.js?v=20270102124427';import{jyRig}from './more.js?v=20270102124427';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102124427';
+import*as E from './eng.js?v=20270102211821';import*as A from './act.js?v=20270102211821';import*as N from './anim.js?v=20270102211821';import{jyRig}from './more.js?v=20270102211821';import{L,parts,sheet,floor,bolts,solid,rig,den}from './vfx.js?v=20270102211821';
 const{T,U}=E,V=T.Vector3,PI=Math.PI,S=Math.sin,C=Math.cos,mix=(a,b,k)=>a+(b-a)*k,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},f=(...a)=>a.map(x=>Number(x).toFixed(3)).join(),ver=()=>self.VER||'',mdl=(...n)=>Promise.all(n.map(x=>A.mdl(x,ver())));
 const OPQ={opaque:1,solid:1,mat:{depthWrite:true,blending:T.NoBlending,transparent:false},ro:0};
 /* 갈고닦은 쇠: 둘레의 하늘과 지평선이 비친다 */

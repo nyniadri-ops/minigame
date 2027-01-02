@@ -1,5 +1,5 @@
 /* 신화·비밀 오라의 둘째 막: 다 나타난 다음, 그 힘으로 한 번 더 (이름이 뜨기 바로 전에 끼운다) */
-import*as Q from './fkit.js?v=20270102124427';const{PI,S,C,mix,sm,eo,ei,eio,R,sc,blink}=Q;const F0={face:0,ry:0};
+import*as Q from './fkit.js?v=20270102211821';const{PI,S,C,mix,sm,eo,ei,eio,R,sc,blink}=Q;const F0={face:0,ry:0};
 const orb=(a0,a1,r0,r1,y0,y1,l0,l1,z=-3,fv=60,rl=0)=>(k,l)=>{const e=eio(k),a=mix(a0,a1,e),r=mix(r0,r1,e);return[[S(a)*r,mix(y0,y1,e),z+C(a)*r],[0,mix(l0,l1,e),z],fv,rl*S(k*PI)]};
 const jump=(A,st)=>(k,l)=>A[Math.min(A.length-1,Math.floor(l/st))];
 const bang=(x,l,f=.8)=>{x.fl(f*Math.exp(-l*5));x.ring(l*15,1.1*Math.exp(-l))};
