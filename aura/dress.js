@@ -1,5 +1,5 @@
 /* 캐릭터 꾸미기: 머리, 윗옷, 바지, 피부 색과 머리 장식 */
-import*as E from './eng.js?v=20270102124128';import*as A from './act.js?v=20270102124128';const{T}=E,PI=Math.PI;
+import*as E from './eng.js?v=20270102124427';import*as A from './act.js?v=20270102124427';const{T}=E,PI=Math.PI;
 export const PAL={h:['#f4f4f6','#22222a','#6b3f22','#e8c25a','#d8452f','#e87fa8','#8a5ad0','#3f74d8','#35b0a0','#5fae48'],t:['#26262c','#f2efe6','#c8321f','#e88a24','#e8c23a','#3f9a4a','#2f6fd0','#6b45c0','#e07aa0','#7a5236'],p:['#26262c','#e9e4d6','#8a2a24','#a8742c','#3f5f3a','#2b4a86','#5a5f6c','#5a3a86','#b85a80','#5a3d28'],s:['#f8dfd2','#efc9ae','#d9a67e','#b57a50','#8a5636','#5c3824']};
 export const ACC=['없음','왕관','고양이 귀','뿔','천사 고리','꽃 머리띠','헤드셋','큰 리본','선글라스','밀짚모자'];
 export const KEYS=['h','t','p','s','a'];
